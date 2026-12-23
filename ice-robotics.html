@@ -35,7 +35,7 @@
         aria-label="Switch to dark mode"
         aria-pressed="false"
       >
-        <span class="theme-icon" aria-hidden="true">☾</span
+        <span class="theme-icon" aria-hidden="true"></span
         ><span class="theme-label">Dark mode</span>
       </button>
     </header>
@@ -53,19 +53,17 @@
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#team-video"
-            >Watch team video <span aria-hidden="true">↓</span></a
+            >Watch team video <span class="ui-arrow arrow-down" aria-hidden="true"></span></a
           ><a
             class="button button-outline"
             href="https://www.thequadrangles.org/"
             target="_blank"
             rel="noreferrer"
-            >The Quadrangles ↗</a
+            >The Quadrangles <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
           ><a
             class="text-link"
-            href="https://ftcscout.org/teams/11329"
-            target="_blank"
-            rel="noreferrer"
-            >FTC Scout stats ↗</a
+            href="#team-stats"
+            >Compare season stats <span class="ui-arrow arrow-down" aria-hidden="true"></span></a
           >
         </div>
       </section>
@@ -108,7 +106,7 @@
           </div>
         </div>
       </section>
-      <section class="section">
+      <section class="section" id="team-stats">
         <div class="section-heading">
           <span class="section-number">02</span>
           <h2>Team snapshot</h2>
@@ -124,30 +122,61 @@
             students a place to design, build, and compete while learning
             engineering and teamwork.
           </p>
-          <div
-            class="stats-grid"
-            aria-label="I.C.E. Robotics 2025–26 season statistics"
-          >
-            <div class="stat-card">
-              <strong>41–6–0</strong><span>2025–26 record</span>
+          <fieldset class="season-picker" hidden>
+            <legend>FTC season</legend>
+            <div class="season-options">
+              <label>
+                <input type="radio" name="season" value="decode" checked />
+                <span>2025–26 <strong>DECODE</strong></span>
+              </label>
+              <label>
+                <input type="radio" name="season" value="into-the-deep" />
+                <span>2024–25 <strong>INTO THE DEEP</strong></span>
+              </label>
             </div>
-            <div class="stat-card"><strong>8</strong><span>events</span></div>
-            <div class="stat-card">
-              <strong>221.3</strong><span>best NP OPR</span>
-            </div>
-            <div class="stat-card"><strong>14</strong><span>awards</span></div>
+          </fieldset>
+          <div aria-live="polite">
+            <section class="season-results" data-season="decode" aria-labelledby="decode-title">
+              <h3 id="decode-title">2025–26 · DECODE</h3>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <strong>41–6–0</strong><span>Wins–losses–ties</span>
+                </div>
+                <div class="stat-card"><strong>8</strong><span>Events</span></div>
+                <div class="stat-card">
+                  <strong>221.3</strong><span>Best no-penalty OPR</span>
+                </div>
+                <div class="stat-card"><strong>14</strong><span>Awards</span></div>
+              </div>
+              <a
+                class="text-link source-link"
+                href="https://ftc-reference.com/teams/11329?season=2025"
+                target="_blank"
+                rel="noreferrer"
+                >View 2025–26 results on FTC-Reference <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
+              >
+            </section>
+            <section class="season-results" data-season="into-the-deep" aria-labelledby="into-the-deep-title">
+              <h3 id="into-the-deep-title">2024–25 · INTO THE DEEP</h3>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <strong>41–7–0</strong><span>Wins–losses–ties</span>
+                </div>
+                <div class="stat-card"><strong>8</strong><span>Events</span></div>
+                <div class="stat-card">
+                  <strong>228.0</strong><span>Best no-penalty OPR</span>
+                </div>
+                <div class="stat-card"><strong>17</strong><span>Awards</span></div>
+              </div>
+              <a
+                class="text-link source-link"
+                href="https://ftc-reference.com/teams/11329?season=2024"
+                target="_blank"
+                rel="noreferrer"
+                >View 2024–25 results on FTC-Reference <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
+              >
+            </section>
           </div>
-          <p class="stats-note">
-            Team statistics for the 2025–26 DECODE season, as listed by FTC
-            Scout. Results change by season; see the source for current details.
-          </p>
-          <a
-            class="text-link source-link"
-            href="https://ftcscout.org/teams/11329"
-            target="_blank"
-            rel="noreferrer"
-            >View team 11329 on FTC Scout ↗</a
-          >
         </div>
       </section>
       <section class="section">
@@ -178,13 +207,13 @@
               href="https://www.thequadrangles.org/"
               target="_blank"
               rel="noreferrer"
-              >Visit The Quadrangles <span aria-hidden="true">↗</span></a
+              >Visit The Quadrangles <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
             ><a
               class="button button-outline"
               href="https://ftcscout.org/teams/11329"
               target="_blank"
               rel="noreferrer"
-              >Team 11329 stats <span aria-hidden="true">↗</span></a
+              >Team 11329 stats <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
             >
           </div>
         </div>
@@ -193,14 +222,14 @@
         <span class="section-number">04 / MORE WORK</span>
         <h2>Explore the rest<br />of my portfolio.</h2>
         <a class="contact-link" href="index.html"
-          >Back to Adrian’s portfolio <span aria-hidden="true">↗</span></a
+          >Back to Adrian’s portfolio <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
         >
       </section>
     </main>
     <footer>
       <span>© <span id="year"></span> Adrian Ross</span
       ><span>I.C.E. ROBOTICS · FTC 11329</span
-      ><a href="#main">BACK TO TOP &uarr;&#xfe0e;</a>
+      ><a href="#main">BACK TO TOP <span class="ui-arrow arrow-up" aria-hidden="true"></span></a>
     </footer>
   </body>
 </html>

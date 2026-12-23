@@ -1,6 +1,5 @@
 const root = document.documentElement;
 const toggle = document.querySelector(".theme-toggle");
-const icon = document.querySelector(".theme-icon");
 const label = document.querySelector(".theme-label");
 
 function setTheme(theme) {
@@ -11,7 +10,6 @@ function setTheme(theme) {
     "aria-label",
     `Switch to ${dark ? "light" : "dark"} mode`,
   );
-  icon.textContent = dark ? "☀" : "☾";
   label.textContent = dark ? "Light mode" : "Dark mode";
 }
 
@@ -27,4 +25,20 @@ toggle.addEventListener("click", () => {
   localStorage.setItem("resume-theme", nextTheme);
 });
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+const seasonPicker = document.querySelector(".season-picker");
+if (seasonPicker) {
+  const results = document.querySelectorAll(".season-results");
+
+  function showSeason(season) {
+    for (const result of results) {
+      result.hidden = result.dataset.season !== season;
+    }
+  }
+
+  showSeason(seasonPicker.querySelector("input:checked").value);
+  seasonPicker.addEventListener("change", (event) => showSeason(event.target.value));
+  seasonPicker.hidden = false;
+}

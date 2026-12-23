@@ -7,521 +7,42 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>MHT Tracking Demo — Adrian Ross</title>
-    <style>
-      :root {
-        --bg: #080b16;
-        --panel: #101426;
-        --panel2: #171d35;
-        --border: #29314c;
-        --text: #f2f4ff;
-        --muted: #a4acc5;
-        --accent: #009999;
-        --pink: #ff6eac;
-        --good: #009999;
-        --warn: #ff6eac;
-        --bad: #ef5b5b;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      @media (prefers-color-scheme: light) {
-        :root:not([data-theme="dark"]) {
-          --bg: #f5f7ff;
-          --panel: #ffffff;
-          --panel2: #e8edff;
-          --border: #cbd3ec;
-          --text: #11172b;
-          --muted: #59627a;
-          --accent: #009999;
-          --pink: #f04491;
-        }
-      }
-      :root[data-theme="dark"] {
-      }
-      html {
-        scroll-padding-top: env(safe-area-inset-top, 0px);
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family:
-          "DM Sans",
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          sans-serif;
-        height: 100%;
-      }
-      .app {
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-        min-height: 100%;
-        padding: 12px;
-        gap: 10px;
-      }
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      h1 {
-        font-size: 16px;
-        margin: 0;
-        font-weight: 600;
-      }
-      .sub {
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .main {
-        display: flex;
-        gap: 12px;
-        flex: 1;
-        min-height: 0;
-        flex-wrap: wrap;
-      }
-      .canvas-wrap {
-        flex: 2;
-        min-width: 320px;
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 8px;
-        display: flex;
-        flex-direction: column;
-        min-height: 380px;
-        height: 100%;
-        align-self: stretch;
-      }
-      canvas {
-        width: 100%;
-        flex: 1;
-        min-height: 0;
-        border-radius: 6px;
-        background: var(--panel2);
-        touch-action: none;
-      }
-      .side {
-        flex: 1;
-        min-width: 260px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-height: 0;
-        height: 100%;
-        overflow-y: auto;
-      }
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 10px;
-        flex-shrink: 0;
-      }
-      .card h2 {
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-        margin: 0 0 8px;
-      }
-      #trackList {
-        max-height: 220px;
-        overflow-y: auto;
-      }
-      .track-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 4px;
-        border-radius: 6px;
-        font-size: 12px;
-        border-bottom: 1px solid var(--border);
-      }
-      .track-row:last-child {
-        border-bottom: none;
-      }
-      .dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-      .track-row .lbl {
-        color: var(--muted);
-        width: 70px;
-        flex-shrink: 0;
-      }
-      .badge {
-        font-size: 10px;
-        padding: 1px 6px;
-        border-radius: 8px;
-        background: var(--panel2);
-        color: var(--muted);
-      }
-      .badge.confirmed {
-        background: rgba(67, 209, 122, 0.15);
-        color: var(--good);
-      }
-      .controls {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      button {
-        background: var(--panel2);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 6px 12px;
-        font-size: 13px;
-        cursor: pointer;
-      }
-      button:hover {
-        border-color: var(--accent);
-      }
-      input[type="range"] {
-        flex: 1;
-        min-width: 120px;
-      }
-      .legend {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .legend span {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-      }
-      .legend .sw {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-      }
-      .framecount {
-        font-variant-numeric: tabular-nums;
-        font-size: 12px;
-        color: var(--muted);
-        min-width: 70px;
-        text-align: right;
-      }
-      .empty {
-        color: var(--muted);
-        font-size: 12px;
-        padding: 8px 4px;
-      }
-      .app {
-        max-width: 1500px;
-        margin: auto;
-        padding: 20px;
-        height: 100vh;
-        min-height: 560px;
-      }
-      header {
-        padding: 8px 4px 14px;
-        border-bottom: 2px solid var(--accent);
-      }
-      .tracker-header {
-        display: block;
-        flex: 0 0 auto;
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        background: var(--bg);
-        padding: 10px 4px 16px;
-      }
-      .tracker-brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 8px;
-      }
-      .tracker-brand > a:first-child {
-        font:
-          800 20px Manrope,
-          sans-serif;
-        letter-spacing: -2px;
-        color: var(--text);
-      }
-      .tracker-brand > a:first-child span {
-        color: var(--pink);
-      }
-      .tracker-brand h1 {
-        margin: 0;
-        font:
-          700 20px Manrope,
-          sans-serif;
-        color: var(--text);
-      }
-      .tracker-resume {
-        margin-left: auto;
-        border: 1px solid var(--accent);
-        padding: 5px 10px;
-        color: var(--text);
-        font-size: 11px;
-      }
-      .tracker-header .sub {
-        max-width: 850px;
-      }
-      .main {
-        flex: 1;
-        min-height: 0;
-        height: auto;
-      }
-      header h1 {
-        font:
-          700 19px Manrope,
-          sans-serif;
-        letter-spacing: -0.03em;
-      }
-      .sub {
-        max-width: 680px;
-        line-height: 1.55;
-        margin-top: 5px;
-      }
-      .canvas-wrap,
-      .card {
-        border-radius: 2px;
-        border-color: var(--accent);
-        box-shadow: 5px 5px 0 color-mix(in srgb, var(--accent) 18%, transparent);
-      }
-      .canvas-wrap {
-        position: relative;
-      }
-      .canvas-wrap:before {
-        content: "";
-        position: absolute;
-        left: -1px;
-        top: 18px;
-        bottom: 18px;
-        width: 3px;
-        background: var(--pink);
-      }
-      canvas {
-        border-radius: 2px;
-      }
-      button,
-      select,
-      input[type="file"] {
-        font: inherit;
-      }
-      button,
-      select {
-        border-radius: 2px !important;
-        border-color: var(--accent) !important;
-      }
-      button:hover {
-        color: var(--pink);
-      }
-      .trace-select {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .trace-select select {
-        background: var(--panel2);
-        color: var(--text);
-        padding: 6px 8px;
-      }
-      @media (max-width: 650px) {
-        .app {
-          padding: 12px;
-          height: auto;
-          min-height: 100vh;
-        }
-        .main {
-          display: flex;
-          height: auto;
-          min-height: 0;
-        }
-        .canvas-wrap {
-          min-width: 0;
-          width: 100%;
-          min-height: 420px;
-        }
-        .side {
-          min-width: 0;
-          width: 100%;
-          height: auto;
-        }
-        .legend {
-          gap: 7px;
-        }
-      }
-    </style>
-
-    <style>
-      :root {
-        --bg: #070914;
-        --panel: #0d1224;
-        --panel2: #141c38;
-        --border: #43527e;
-        --text: #f4f5ff;
-        --muted: #aab4d0;
-        --accent: #009999;
-        --pink: #ff4f9a;
-        --good: #009999;
-        --warn: #ff4f9a;
-      }
-      @media (prefers-color-scheme: light) {
-        :root:not([data-theme="dark"]) {
-          --bg: #f2f5ff;
-          --panel: #fff;
-          --panel2: #e7edff;
-          --border: #778bc7;
-          --text: #10162b;
-          --muted: #465477;
-          --accent: #009999;
-          --pink: #dc267b;
-          --good: #009999;
-          --warn: #dc267b;
-        }
-      }
-      header {
-        border-bottom: 3px solid var(--accent);
-        box-shadow: 0 3px 0 var(--pink);
-        margin-bottom: 4px;
-        padding-bottom: 17px;
-      }
-      .canvas-wrap {
-        border: 2px solid var(--accent);
-        box-shadow: 7px 7px 0 var(--pink);
-        padding: 10px;
-      }
-      .card {
-        border: 1px solid var(--pink);
-        box-shadow: 4px 4px 0 var(--accent);
-      }
-      #canvas {
-        background: var(--panel2);
-        outline: 1px solid var(--border);
-      }
-      button,
-      select {
-        background: var(--panel2) !important;
-        border: 1px solid var(--pink) !important;
-        color: var(--text) !important;
-        box-shadow: 2px 2px 0 var(--accent);
-        font-weight: 600;
-      }
-      button:hover,
-      select:hover {
-        background: var(--pink) !important;
-        color: #080b16 !important;
-        border-color: var(--pink) !important;
-      }
-      input[type="range"] {
-        accent-color: var(--pink);
-      }
-      .trace-select {
-        color: var(--pink);
-        font-weight: 700;
-      }
-      .trace-select select {
-        min-width: 88px;
-      }
-      .framecount {
-        color: var(--accent);
-      }
-      #trackList .track-row {
-        border-bottom-color: var(--border);
-      }
-      .badge {
-        border: 1px solid var(--border);
-      }
-      .badge.confirmed {
-        background: rgba(0, 153, 153, 0.2);
-        color: #8ce0dc;
-        border-color: var(--accent);
-      }
-      .side .card:first-child h2 {
-        color: var(--pink);
-      }
-      .side .card:nth-child(2) h2 {
-        color: var(--accent);
-      }
-    </style>
-
-    <style>
-      .app {
-        height: auto;
-        min-height: 100vh;
-      }
-      .tracker-header {
-        position: sticky;
-        top: 0;
-        flex: none;
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        background: var(--bg);
-        padding: 12px 8px 18px;
-        margin: 0 0 6px;
-      }
-      .tracker-heading {
-        display: block;
-      }
-      .tracker-brand {
-        min-height: 34px;
-      }
-      .tracker-header h1 {
-        display: block !important;
-        visibility: visible !important;
-        color: var(--text) !important;
-      }
-      .tracker-header .legend {
-        margin-top: 8px;
-      }
-      .main {
-        height: calc(100vh - 170px);
-        min-height: 500px;
-        flex: none;
-      }
-      @media (max-width: 650px) {
-        .app {
-          height: auto;
-          min-height: 100vh;
-        }
-        .tracker-header {
-          position: relative;
-        }
-        .main {
-          height: auto;
-          min-height: 0;
-          flex: auto;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="tracker.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="app">
-      <header class="tracker-header">
-        <div class="tracker-heading">
-          <div class="tracker-brand">
-            <a href="index.html">AR<span>.</span></a>
-            <h1>MHT Tracker Visualizer</h1>
-            <a class="tracker-resume" href="resume.html">Resume ↗</a>
-          </div>
-          <div class="sub" id="scenario-label">
-            A basic multiple hypothesis tracking (MHT) demo following two
-            synthetic tracks with different motion patterns: one curves, the
-            other moves diagonally. Choose a trace to explore detections, track
-            families, and score history.
-          </div>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="wordmark" href="index.html" aria-label="Adrian Ross, home"
+        >AR<span>.</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="experience.html">Work</a
+        ><a href="ice-robotics.html">ICE Robotics</a
+        ><a href="MHT%20Tracker%20Visualizer.html" aria-current="page">Tracker demo</a
+        ><a href="about.html">About</a><a href="course-plan.html">Course plan</a
+        ><a href="resume.html">Resume</a>
+      </nav>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true"></span
+        ><span class="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main class="tracker-app" id="main">
+      <div class="tracker-heading">
+        <h1>MHT Tracker Visualizer</h1>
+        <p class="sub" id="scenario-label">
+          A basic multiple hypothesis tracking (MHT) demo following two
+          synthetic tracks with different motion patterns: one curves, the
+          other moves diagonally. Choose a trace to explore detections, track
+          families, and score history.
+        </p>
         <div class="legend">
           <span
             ><i class="sw" style="background: var(--muted)"></i>ground
@@ -529,18 +50,18 @@
           >
           <span><i class="sw" style="background: #ffffff88"></i>detection</span>
           <span
-            ><i class="sw" style="background: var(--good)"></i>confirmed</span
+            ><i class="sw" style="background: var(--accent)"></i>confirmed</span
           >
           <span
-            ><i class="sw" style="background: var(--warn)"></i>tentative</span
+            ><i class="sw" style="background: var(--pink)"></i>tentative</span
           >
         </div>
-      </header>
+      </div>
 
-      <div class="main">
+      <div class="tracker-workspace">
         <div class="canvas-wrap">
           <canvas id="canvas"></canvas>
-          <div class="controls" style="margin-top: 8px">
+          <div class="controls">
             <label class="trace-select" for="traceSelect"
               >Trace
               <select
@@ -552,21 +73,12 @@
                 <option value="trace3.json">Trace 3</option>
               </select>
             </label>
-            <button id="playBtn">▶ Play</button>
-            <button id="stepBack">◀ Step</button>
-            <button id="stepFwd">Step ▶</button>
-            <input type="range" id="scrub" min="0" max="0" value="0" />
+            <button id="playBtn"><span class="playback-icon playback-play" aria-hidden="true"></span> <span id="playLabel">Play</span></button>
+            <button id="stepBack" aria-label="Step backward"><span class="playback-icon playback-back" aria-hidden="true"></span> Step</button>
+            <button id="stepFwd" aria-label="Step forward">Step <span class="playback-icon playback-forward" aria-hidden="true"></span></button>
+            <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Frame" />
             <span class="framecount" id="frameLabel">0 / 0</span>
-            <select
-              id="speed"
-              style="
-                background: var(--panel2);
-                color: var(--text);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 6px;
-              "
-            >
+            <select id="speed" aria-label="Playback speed">
               <option value="400">0.5x</option>
               <option value="200" selected>1x</option>
               <option value="80">2.5x</option>
@@ -580,18 +92,9 @@
             <h2>Live tracks — this frame</h2>
             <div id="trackList"></div>
           </div>
-          <div class="card" style="flex-shrink: 0">
+          <div class="card">
             <h2>Score history (all families)</h2>
-            <canvas
-              id="scoreChart"
-              style="
-                width: 100%;
-                height: 140px;
-                max-height: 140px;
-                background: var(--panel2);
-                border-radius: 6px;
-              "
-            ></canvas>
+            <canvas id="scoreChart"></canvas>
           </div>
           <div class="card">
             <h2>About this demo</h2>
@@ -609,7 +112,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </main>
 
     <script>
       function mulberry32(seed) {
@@ -770,6 +273,7 @@
       const frameLabel = document.getElementById("frameLabel");
       const trackList = document.getElementById("trackList");
       const playBtn = document.getElementById("playBtn");
+      const playLabel = document.getElementById("playLabel");
 
       function familyColor(fam) {
         const hue = (fam * 67) % 360;
@@ -803,6 +307,7 @@
         const fr = frames[current];
         const W = canvas.width,
           H = canvas.height;
+        const confirmedColor = getComputedStyle(canvas).getPropertyValue("--accent").trim();
         ctx.clearRect(0, 0, W, H);
         const sx = W / 600,
           sy = H / 300;
@@ -844,7 +349,7 @@
           );
           ctx.fill();
           if (t.confirmed) {
-            ctx.strokeStyle = "var(--good)";
+            ctx.strokeStyle = confirmedColor;
             ctx.lineWidth = 2 * devicePixelRatio;
             ctx.stroke();
           }
@@ -905,7 +410,8 @@
 
       function setPlaying(p) {
         playing = p;
-        playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+        playLabel.textContent = playing ? "Pause" : "Play";
+        playBtn.classList.toggle("is-playing", playing);
         if (playing) tick();
         else clearTimeout(timer);
       }
@@ -1009,10 +515,12 @@
         }
       };
 
-      window.addEventListener("resize", () => {
+      const canvasObserver = new ResizeObserver(() => {
         resizeCanvas();
-        render();
+        if (frames.length) render();
       });
+      canvasObserver.observe(canvas);
+      canvasObserver.observe(scoreCanvas);
       resizeCanvas();
       loadTrace(document.getElementById("traceSelect").value);
     </script>
