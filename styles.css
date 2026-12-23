@@ -425,8 +425,27 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 12px;
   font-size: 9px;
+}
+.footer-contact {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  min-width: 0;
+  font: 500 14px/1.5 "DM Sans", sans-serif;
+  letter-spacing: normal;
+}
+.footer-contact a {
+  padding-block: 6px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
 }
 footer a {
   color: var(--text);
@@ -484,7 +503,7 @@ footer a {
     gap: 12px;
     flex-wrap: wrap;
   }
-  footer span:nth-child(2) {
+  footer > span:nth-of-type(2) {
     display: none;
   }
 }
