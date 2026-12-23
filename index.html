@@ -3,68 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A clean, customizable resume website template.">
-  <title>Alex Morgan — Resume</title>
+  <meta name="description" content="Adrian Ross — software engineering, computer vision, sensor fusion, robotics, and applied mathematics.">
+  <meta property="og:title" content="Adrian Ross — Engineering Portfolio">
+  <meta property="og:description" content="Computer vision, sensor fusion, robotics, and applied mathematics.">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>Adrian Ross — Engineering Portfolio</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
-    <a class="wordmark" href="#home" aria-label="Alex Morgan, home">AM<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-      <span class="theme-icon" aria-hidden="true">☾</span>
-      <span class="theme-label">Dark mode</span>
-    </button>
+    <a class="wordmark" href="#home" aria-label="Adrian Ross, home">AR<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
   </header>
 
   <main id="main">
     <section class="hero" id="home">
-      <p class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</p>
-      <h1>Alex Morgan<span class="accent">.</span></h1>
-      <p class="hero-role">Product designer <span>·</span> Front-end tinkerer</p>
-      <p class="hero-copy">I make digital experiences feel clear, thoughtful, and a little more human. Currently based in Portland, Oregon.</p>
+      <p class="eyebrow"><span class="status-dot"></span> BLOOMINGTON, INDIANA</p>
+      <h1>Adrian Ross<span class="accent">.</span></h1>
+      <p class="hero-role">Software Engineering <span>·</span> Computer Vision <span>·</span> Sensor Fusion</p>
+      <p class="hero-copy">I build software that turns complex sensor data into useful decisions. My work spans computer vision, radar tracking, robotics, and applied mathematics.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="mailto:hello@example.com">hello@example.com</a>
+        <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+        <a class="button button-outline" href="resume.pdf">Resume <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/NotSoPrimitiveVariable" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="text-link" href="https://www.linkedin.com/in/adrian-m-ross/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
       </div>
-      <div class="hero-meta"><span>PORTLAND, OR</span><span>AVAILABLE FOR SELECT PROJECTS</span></div>
+      <div class="hero-meta"><span>CS + APPLIED MATHEMATICS @ IU BLOOMINGTON</span><span>EXPECTED 2029</span></div>
     </section>
 
-    <section class="section about" id="about">
-      <div class="section-heading"><span class="section-number">01</span><h2>A little about me</h2></div>
-      <div class="section-content">
-        <p class="lead">Good design helps people get where they’re going. I bring curiosity, craft, and a practical mindset to every problem I work on.</p>
-        <p>Over the last 6 years, I’ve partnered with small teams and growing companies to turn complex ideas into useful products. I enjoy the full process: asking better questions, finding the shape of a solution, and polishing the details that make it click.</p>
-        <div class="skills"><span>Product strategy</span><span>UX research</span><span>Interaction design</span><span>Prototyping</span><span>HTML &amp; CSS</span><span>Figma</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="section-heading"><span class="section-number">02</span><h2>Experience</h2></div>
-      <div class="section-content timeline">
-        <article class="timeline-item"><div class="job-meta"><span>2022 — NOW</span><span>PORTLAND, OR · HYBRID</span></div><h3>Senior Product Designer <span>at Northstar</span></h3><p>Leading product design for a collaborative planning platform. Built a new onboarding journey that helped more teams reach their first milestone.</p></article>
-        <article class="timeline-item"><div class="job-meta"><span>2019 — 2022</span><span>REMOTE</span></div><h3>Product Designer <span>at Fieldwork</span></h3><p>Worked across research, product direction, and interface design for tools used by independent retailers.</p></article>
-        <article class="timeline-item"><div class="job-meta"><span>2017 — 2019</span><span>SEATTLE, WA</span></div><h3>Design Associate <span>at Good Assembly</span></h3><p>Supported a small studio team with brand systems, responsive websites, and early product concepts.</p></article>
+    <section class="section" id="work">
+      <div class="section-heading"><span class="section-number">01</span><h2>Selected work</h2></div>
+      <div class="section-content project-list">
+        <article class="work-card"><div class="work-top"><span class="project-kicker">ENGINEERING INTERNSHIP · APR 2026 — PRESENT</span><span class="location">BLOOMINGTON, IN</span></div><h3>Computer Vision &amp; Sensor Fusion <span>at Scientia LLC</span></h3><p>Built and integrated tracking and geolocation software for a multi-sensor R&amp;D system. Implemented radar track association using Kalman filtering, Mahalanobis distance, and optimal assignment, along with camera-based geolocation from computer-vision detections.</p><div class="skills compact"><span>Radar tracking</span><span>Kalman filtering</span><span>Sensor fusion</span><span>Geolocation</span></div></article>
+        <article class="work-card"><div class="work-top"><span class="project-kicker">RESEARCH CONCEPT · 2026</span><span class="status-label">PROPOSAL IN DEVELOPMENT</span></div><h3>Distributed Neuromorphic Sensing <span>/ NEMESIS</span></h3><p>Developing a research proposal for distributed sensing that combines event-based vision, edge processing, and multi-sensor fusion. I identified the opportunity, shaped the system concept, and coordinated proposal work with industry and university collaborators.</p><div class="skills compact"><span>Event-based vision</span><span>Edge computing</span><span>Research collaboration</span></div></article>
       </div>
     </section>
 
     <section class="section" id="projects">
-      <div class="section-heading"><span class="section-number">03</span><h2>Selected work</h2></div>
-      <div class="section-content project-grid">
-        <article class="project-card"><span class="project-kicker">PRODUCT DESIGN · 2024</span><h3>Room to think</h3><p>A calmer way for distributed teams to plan their week and keep good ideas moving.</p><a href="#contact" aria-label="Ask me about Room to think">Ask me about this project <span aria-hidden="true">↗</span></a></article>
-        <article class="project-card"><span class="project-kicker">DESIGN SYSTEM · 2023</span><h3>Small pieces, together</h3><p>A flexible design foundation that helped a growing product team ship with confidence.</p><a href="#contact" aria-label="Ask me about Small pieces, together">Ask me about this project <span aria-hidden="true">↗</span></a></article>
-      </div>
+      <div class="section-heading"><span class="section-number">02</span><h2>Robotics</h2></div>
+      <div class="section-content robotics-card"><div class="work-top"><span class="project-kicker">FTC / FRC · JUN 2024 — AUG 2026</span><span class="location">SOFTWARE &amp; CONTROLS LEAD</span></div><h3>Autonomous robotics</h3><p>Led software and controls for competitive robotics teams, combining computer vision, feedback control, and robust autonomous behavior. Built OpenCV vision pipelines and autonomous capabilities including shoot-on-the-fly aiming, intake recovery, and autonomous replay.</p><p class="outcome">Lead programmer for two state-championship-winning teams · 4th at Worlds · 3 international competition wins · 8 programming awards</p><div class="skills compact"><span>Java</span><span>OpenCV</span><span>Closed-loop control</span><span>Autonomous systems</span><span>State machines</span></div></div>
     </section>
 
-    <section class="contact" id="contact"><span class="section-number">04 / SAY HELLO</span><h2>Have something<br>good in mind?</h2><a class="contact-link" href="mailto:hello@example.com">hello@example.com <span aria-hidden="true">↗</span></a></section>
+    <section class="section" id="about">
+      <div class="section-heading"><span class="section-number">03</span><h2>About</h2></div>
+      <div class="section-content"><p class="lead">I like problems that start messy and end with working software.</p><p>I am pursuing bachelor's degrees in Computer Science and Mathematics at Indiana University Bloomington, with an emphasis on applied engineering and mathematical problem solving. At Scientia LLC, I work on software for computer vision and multi-sensor tracking systems.</p><p>Before joining Scientia, I led software and controls for FTC/FRC robotics teams, developing autonomous behaviors, control systems, and computer-vision pipelines. I enjoy bridging theory and implementation: understanding the underlying mathematics, designing a system, and making it work in practice.</p><p>I'm interested in software engineering opportunities involving complex data, autonomous systems, computer vision, applied AI, and difficult real-world problems.</p></div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-heading"><span class="section-number">04</span><h2>Education &amp; toolkit</h2></div>
+      <div class="section-content"><div class="education"><div><h3>Indiana University Bloomington</h3><p>B.S. Computer Science · B.S. Mathematics (Applied Mathematics) <span>Expected 2029</span></p><p class="muted">Coursework: Introduction to Computer Science, Multivariable Calculus, Linear Algebra, Differential Equations</p></div><div class="credential">CompTIA Security+ <span>SY0-701 · Earned</span></div></div>
+      <div class="skill-groups"><div><h3>Languages</h3><p>Racket · Java · Rust · Python · R · HTML · CSS · JavaScript</p></div><div><h3>Methods &amp; systems</h3><p>Computer vision · Radar tracking · Sensor fusion · Kalman filtering · Mahalanobis distance · Hungarian algorithm · Robotics · Closed-loop control · Neural networks</p></div><div><h3>Tools</h3><p>Git · GitHub · Linux · Bash · OpenCV</p></div></div></div>
+    </section>
+
+    <section class="contact" id="contact"><span class="section-number">05 / CONTACT</span><h2>Let’s work on<br>hard problems.</h2><a class="contact-link" href="mailto:Adrian.Michael.Ross08@gmail.com">Adrian.Michael.Ross08@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-links"><a href="https://www.linkedin.com/in/adrian-m-ross/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/NotSoPrimitiveVariable" target="_blank" rel="noreferrer">GitHub ↗</a><span>Bloomington, Indiana, USA</span></div></section>
   </main>
-  <footer><span>© <span id="year"></span> Alex Morgan</span><span>MADE WITH CARE · PORTLAND, OR</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <footer><span>© <span id="year"></span> Adrian Ross</span><span>BUILT WITH HTML, CSS &amp; JAVASCRIPT</span><a href="#home">BACK TO TOP ↑</a></footer>
 </body>
 </html>
