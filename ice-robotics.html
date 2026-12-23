@@ -68,7 +68,8 @@
             class="text-link"
             href="#team-stats"
             >Compare season stats <span class="ui-arrow arrow-down" aria-hidden="true"></span></a
-          >
+          ><a class="text-link" href="#worlds">Worlds results
+            <span class="ui-arrow arrow-down" aria-hidden="true"></span></a>
         </div>
       </section>
       <section class="section" id="engineering">
@@ -78,41 +79,28 @@
         </div>
         <div class="section-content">
           <p class="lead">
-            As software and controls lead, I developed features across FTC/FRC
-            robots alongside the teammates who designed, built, and tested them.
+            As software and controls lead, I built software that let competition
+            robots aim while driving, recover from intake failures during
+            autonomous runs, and replay autonomous routines.
           </p>
-          <div class="engineering-projects">
-            <article>
-              <h3>Shoot-on-the-fly aiming</h3>
-              <p>I implemented aiming during robot motion. Movement changes the
-                robot's position relative to the target, so the software had to
-                keep the aim useful as the robot moved.</p>
-            </article>
-            <article>
-              <h3>Intake failure detection and recovery</h3>
-              <p>I developed autonomous recovery behavior so an intake failure
-                could trigger a recovery step during a run.</p>
-            </article>
-            <article>
-              <h3>Autonomous replay</h3>
-              <p>I developed an autonomous replay feature to repeat robot
-                behavior under software control.</p>
-            </article>
-            <article>
-              <h3>Computer vision</h3>
-              <p>I developed OpenCV pipelines and trained a vision model to
-                turn camera frames into detections for robot software.</p>
-              <a class="text-link" href="experience.html#robot-vision">View the detection example
-                <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a>
-            </article>
-            <article>
-              <h3>Feedback control and software architecture</h3>
-              <p>I developed closed-loop controls and used state machines to
-                organize autonomous behavior. Feedback gave the software a
-                measurable quantity to correct: the difference between the
-                target and the robot's measured state.</p>
-            </article>
-          </div>
+          <article class="engineering-summary">
+            <h3>Aiming on the move and recovering mid-run</h3>
+            <p>
+              Aiming while driving meant accounting for the robot’s changing
+              position relative to the target. Intake failures posed a
+              different problem: the robot had to recognize a failure and
+              recover on its own while the run was underway.
+            </p>
+            <p>
+              I built feedback controls that corrected measured error and used
+              state machines to organize autonomous behavior. I also developed
+              OpenCV pipelines and trained a vision model for robot perception.
+              I worked alongside the teammates who designed, built, and tested
+              the robots.
+            </p>
+            <a class="text-link" href="experience.html#robot-vision">Watch the ball tracking demo
+              <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a>
+          </article>
           <div class="external-links">
             <a
               class="button button-outline"
@@ -175,10 +163,42 @@
           <h2>Team snapshot</h2>
         </div>
         <div class="section-content">
-          <p class="lead">
-            A Bloomington FTC team building, programming, and competing
-            together.
-          </p>
+          <article class="engineering-summary" id="worlds">
+            <h3>2026 FIRST Championship</h3>
+            <p>
+              I.C.E. Robotics, AiCitizens, and Creative Minds went <strong>4–0</strong>
+              in the Edison Division playoffs to qualify for the da Vinci
+              round robin. There, our alliance scored <strong>2,587 points</strong>
+              across five matches, the highest total of any alliance.
+            </p>
+            <p>
+              We beat eventual world champion Lovelace <strong>533–425</strong>,
+              handing them their only loss on da Vinci. Two of our three losses
+              came by fewer than 30 points, and we finished fourth in the round robin.
+            </p>
+            <p>
+              <a class="text-link" href="https://ftc-events.firstinspires.org/2025/FTCCMP1EDIS/playoffs">FIRST division playoff results</a>
+              · <a class="text-link" href="https://ftc-events.firstinspires.org/2025/FTCCMP1/playoffs">FIRST da Vinci results</a>
+            </p>
+          </article>
+          <article class="engineering-summary" id="premier-events">
+            <h3>Back-to-back Michiana champions</h3>
+            <p>
+              I.C.E. Robotics won the Michiana Premier Event in
+              <a class="text-link" href="https://ftc-events.firstinspires.org/2024/FPEMI/awards">2025</a>
+              and returned to captain the winning alliance in
+              <a class="text-link" href="https://ftc-events.firstinspires.org/2025/FPEMI/awards">2026</a>.
+            </p>
+            <p>
+              At the Chicago Robotics Invitational, we captained the
+              <a class="text-link" href="https://www.thequadrangles.org/ftc-11329/resources">runner-up alliance in 2025</a>
+              and the <a class="text-link" href="https://controlscout.org/events/2025/FPECRI">winning alliance in 2026</a>.
+            </p>
+            <p>
+              In July 2026, <a class="text-link" href="https://www.youtube.com/watch?v=1dBZRrK4dF0">FUN Robotics Network</a>
+              credited Hailstorm with four of the six DECODE world records at the time.
+            </p>
+          </article>
           <p>
             The Quadrangles describes I.C.E. Robotics as its FIRST Tech
             Challenge sister team. The team gives younger and less experienced
