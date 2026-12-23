@@ -1,0 +1,207 @@
+.tracker-app {
+  --plot-height: clamp(460px, calc(100dvh - 245px), 800px);
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px 30px 32px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tracker-heading {
+  margin-bottom: 22px;
+  padding: 0 0 15px;
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 3px 0 var(--pink);
+}
+.tracker-heading h1 {
+  margin: 0 0 6px;
+  font: 800 clamp(23px, 4vw, 36px)/1.1 Manrope, sans-serif;
+  letter-spacing: -0.045em;
+}
+.tracker-app .sub {
+  max-width: 720px;
+  margin-bottom: 9px;
+  color: var(--muted);
+}
+.tracker-app .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.tracker-app .legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tracker-app .sw,
+.tracker-app .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.tracker-app .sw {
+  border: 1px solid var(--muted);
+}
+.tracker-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(245px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.tracker-app .canvas-wrap,
+.tracker-app .card {
+  min-width: 0;
+  padding: 10px;
+  background: var(--surface);
+}
+.tracker-app .canvas-wrap {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+  height: var(--plot-height);
+  border: 2px solid var(--accent);
+  box-shadow: 5px 5px 0 var(--pink);
+}
+.tracker-app canvas {
+  display: block;
+  width: 100%;
+  background: var(--soft);
+  outline: 1px solid var(--line);
+}
+#canvas {
+  height: 100%;
+  touch-action: none;
+}
+#scoreChart {
+  height: 140px;
+}
+.tracker-app .side {
+  display: grid;
+  gap: 11px;
+  max-height: var(--plot-height);
+  overflow-y: auto;
+  padding: 0 5px 5px 0;
+}
+.tracker-app .card {
+  border: 1px solid var(--pink);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.tracker-app .card h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font: 700 12px Manrope, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#trackList {
+  max-height: 220px;
+  overflow-y: auto;
+}
+.tracker-app .track-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.tracker-app .track-row:last-child {
+  border-bottom: 0;
+}
+.tracker-app .lbl {
+  flex-shrink: 0;
+  width: 70px;
+  color: var(--muted);
+}
+.tracker-app .badge {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--soft);
+  font-size: 10px;
+}
+.tracker-app .badge.confirmed {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: var(--accent);
+  color: var(--text);
+}
+.tracker-app .empty,
+.tracker-app .framecount {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tracker-app .framecount {
+  min-width: 62px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tracker-app .controls,
+.tracker-app .trace-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tracker-app .controls {
+  flex-wrap: wrap;
+}
+.tracker-app .trace-select {
+  color: var(--muted);
+  font-weight: 700;
+}
+.tracker-app button,
+.tracker-app select {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--pink);
+  border-radius: 2px;
+  background: var(--soft);
+  color: var(--text);
+  box-shadow: 2px 2px 0 var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.tracker-app button:hover,
+.tracker-app select:hover {
+  background: var(--pink);
+  color: #080b16;
+}
+.tracker-app input[type="range"] {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--pink);
+}
+.tracker-app input[type="file"] {
+  max-width: 100%;
+  font: inherit;
+}
+@media (max-width: 700px) {
+  .tracker-app {
+    --plot-height: clamp(370px, 70dvh, 500px);
+    padding: 20px 16px 24px;
+  }
+  .tracker-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tracker-app .side {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+.playback-icon {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.8em;
+  background: currentColor;
+  vertical-align: -0.03em;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.playback-back {
+  transform: rotate(180deg);
+}
+.is-playing .playback-play {
+  background: linear-gradient(to right, currentColor 36%, transparent 36% 64%, currentColor 64%);
+  clip-path: none;
+}
