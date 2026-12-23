@@ -1,473 +1,1020 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MHT Tracking Demo — Adrian Ross</title>
-<style>
-  :root {
-    --bg: #080b16; --panel: #101426; --panel2: #171d35; --border: #29314c;
-    --text: #f2f4ff; --muted: #a4acc5; --accent: #009999; --pink: #ff6eac;
-    --good: #009999; --warn: #ff6eac; --bad: #ef5b5b;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f5f7ff; --panel: #ffffff; --panel2: #e8edff; --border: #cbd3ec;
-      --text: #11172b; --muted: #59627a; --accent: #009999; --pink: #f04491;
-    }
-  }
-  :root[data-theme="dark"] { }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    height: 100%;
-  }
-  .app { display: flex; flex-direction: column; height: 100vh; min-height: 100%; padding: 12px; gap: 10px; }
-  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  h1 { font-size: 16px; margin: 0; font-weight: 600; }
-  .sub { color: var(--muted); font-size: 12px; }
-  .main { display: flex; gap: 12px; flex: 1; min-height: 0; flex-wrap: wrap; }
-  .canvas-wrap {
-    flex: 2; min-width: 320px; background: var(--panel); border: 1px solid var(--border);
-    border-radius: 10px; padding: 8px; display: flex; flex-direction: column;
-    min-height: 380px; height: 100%; align-self: stretch;
-  }
-  canvas { width: 100%; flex: 1; min-height: 0; border-radius: 6px; background: var(--panel2); touch-action: none; }
-  .side {
-    flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 10px;
-    min-height: 0; height: 100%; overflow-y: auto;
-  }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px; flex-shrink: 0; }
-  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
-  #trackList { max-height: 220px; overflow-y: auto; }
-  .track-row {
-    display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 6px; font-size: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .track-row:last-child { border-bottom: none; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .track-row .lbl { color: var(--muted); width: 70px; flex-shrink: 0; }
-  .badge { font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--panel2); color: var(--muted); }
-  .badge.confirmed { background: rgba(67,209,122,0.15); color: var(--good); }
-  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  button {
-    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer;
-  }
-  button:hover { border-color: var(--accent); }
-  input[type=range] { flex: 1; min-width: 120px; }
-  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
-  .legend span { display: inline-flex; align-items: center; gap: 4px; }
-  .legend .sw { width: 8px; height: 8px; border-radius: 50%; }
-  .framecount { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); min-width: 70px; text-align: right; }
-  .empty { color: var(--muted); font-size: 12px; padding: 8px 4px; }
-  .app { max-width: 1500px; margin: auto; padding: 20px; height:100vh; min-height:560px; }
-  header { padding: 8px 4px 14px; border-bottom: 2px solid var(--accent); }
-  .tracker-header{display:block;flex:0 0 auto;position:relative;z-index:2;background:var(--bg);padding:10px 4px 16px}
-  .tracker-brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-  .tracker-brand>a:first-child{font:800 20px Manrope,sans-serif;letter-spacing:-2px;color:var(--text)}.tracker-brand>a:first-child span{color:var(--pink)}
-  .tracker-brand h1{margin:0;font:700 20px Manrope,sans-serif;color:var(--text)}
-  .tracker-resume{margin-left:auto;border:1px solid var(--accent);padding:5px 10px;color:var(--text);font-size:11px}
-  .tracker-header .sub{max-width:850px}
-  .main{flex:1;min-height:0;height:auto}
-  header h1 { font: 700 19px Manrope, sans-serif; letter-spacing: -.03em; }
-  .sub { max-width: 680px; line-height: 1.55; margin-top: 5px; }
-  .canvas-wrap,.card { border-radius: 2px; border-color: var(--accent); box-shadow: 5px 5px 0 color-mix(in srgb,var(--accent) 18%,transparent); }
-  .canvas-wrap { position: relative; }
-  .canvas-wrap:before { content:''; position:absolute;left:-1px;top:18px;bottom:18px;width:3px;background:var(--pink); }
-  canvas { border-radius: 2px; }
-  button,select,input[type=file] { font: inherit; }
-  button,select { border-radius: 2px!important; border-color: var(--accent)!important; }
-  button:hover { color: var(--pink); }
-  .trace-select { display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted); }
-  .trace-select select { background:var(--panel2);color:var(--text);padding:6px 8px; }
-  @media(max-width:650px){.app{padding:12px;height:auto;min-height:100vh}.main{display:flex;height:auto;min-height:0}.canvas-wrap{min-width:0;width:100%;min-height:420px}.side{min-width:0;width:100%;height:auto}.legend{gap:7px}}
-</style>
-
-<style>
-  /* Higher-contrast portfolio treatment for the standalone demo */
-  :root { --bg:#070914; --panel:#0d1224; --panel2:#141c38; --border:#43527e; --text:#f4f5ff; --muted:#aab4d0; --accent:#009999; --pink:#ff4f9a; --good:#009999; --warn:#ff4f9a; }
-  @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f5ff;--panel:#fff;--panel2:#e7edff;--border:#778bc7;--text:#10162b;--muted:#465477;--accent:#009999;--pink:#dc267b;--good:#009999;--warn:#dc267b}}
-  header{border-bottom:3px solid var(--accent);box-shadow:0 3px 0 var(--pink);margin-bottom:4px;padding-bottom:17px}
-  .canvas-wrap{border:2px solid var(--accent);box-shadow:7px 7px 0 var(--pink);padding:10px}
-  .card{border:1px solid var(--pink);box-shadow:4px 4px 0 var(--accent)}
-  #canvas{background:var(--panel2);outline:1px solid var(--border)}
-  button,select{background:var(--panel2)!important;border:1px solid var(--pink)!important;color:var(--text)!important;box-shadow:2px 2px 0 var(--accent);font-weight:600}
-  button:hover,select:hover{background:var(--pink)!important;color:#080b16!important;border-color:var(--pink)!important}
-  input[type=range]{accent-color:var(--pink)}
-  .trace-select{color:var(--pink);font-weight:700}
-  .trace-select select{min-width:88px}
-  .framecount{color:var(--accent)}
-  #trackList .track-row{border-bottom-color:var(--border)}
-  .badge{border:1px solid var(--border)}
-  .badge.confirmed{background:rgba(0,153,153,.2);color:#8ce0dc;border-color:var(--accent)}
-  .side .card:first-child h2{color:var(--pink)}
-  .side .card:nth-child(2) h2{color:var(--accent)}
-</style>
-
-<style>
-  .app{height:auto;min-height:100vh}.tracker-header{position:sticky;top:0;flex:none;display:block!important;visibility:visible!important;opacity:1!important;background:var(--bg);padding:12px 8px 18px;margin:0 0 6px}.tracker-heading{display:block}.tracker-brand{min-height:34px}.tracker-header h1{display:block!important;visibility:visible!important;color:var(--text)!important}.tracker-header .legend{margin-top:8px}.main{height:calc(100vh - 170px);min-height:500px;flex:none}@media(max-width:650px){.app{height:auto;min-height:100vh}.tracker-header{position:relative}.main{height:auto;min-height:0;flex:auto}}
-</style>
-</head>
-<body>
-<div class="app">
-  <header class="tracker-header">
-    <div class="tracker-heading">
-      <div class="tracker-brand"><a href="index.html">AR<span>.</span></a><h1>MHT Tracker Visualizer</h1><a class="tracker-resume" href="resume.html">Resume ↗</a></div>
-      <div class="sub" id="scenario-label">A basic multiple hypothesis tracking (MHT) demo following two synthetic tracks with different motion patterns: one curves, the other moves diagonally. Choose a trace to explore detections, track families, and score history.</div>
-    </div>
-    <div class="legend">
-      <span><i class="sw" style="background:var(--muted)"></i>ground truth</span>
-      <span><i class="sw" style="background:#ffffff88"></i>detection</span>
-      <span><i class="sw" style="background:var(--good)"></i>confirmed</span>
-      <span><i class="sw" style="background:var(--warn)"></i>tentative</span>
-    </div>
-  </header>
-
-  <div class="main">
-    <div class="canvas-wrap">
-      <canvas id="canvas"></canvas>
-      <div class="controls" style="margin-top:8px">
-        <label class="trace-select" for="traceSelect">Trace
-          <select id="traceSelect" aria-label="Choose one of three synthetic tracking traces">
-            <option value="trace.json">Trace 1</option>
-            <option value="trace2.json">Trace 2</option>
-            <option value="trace3.json">Trace 3</option>
-          </select>
-        </label>
-        <button id="playBtn">▶ Play</button>
-        <button id="stepBack">◀ Step</button>
-        <button id="stepFwd">Step ▶</button>
-        <input type="range" id="scrub" min="0" max="0" value="0">
-        <span class="framecount" id="frameLabel">0 / 0</span>
-        <select id="speed" style="background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px;">
-          <option value="400">0.5x</option>
-          <option value="200" selected>1x</option>
-          <option value="80">2.5x</option>
-          <option value="30">6x</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="side">
-      <div class="card">
-        <h2>Live tracks — this frame</h2>
-        <div id="trackList"></div>
-      </div>
-      <div class="card" style="flex-shrink: 0;">
-        <h2>Score history (all families)</h2>
-        <canvas id="scoreChart" style="width:100%;height:140px;max-height:140px;background:var(--panel2);border-radius:6px;"></canvas>
-      </div>
-      <div class="card">
-        <h2>About this demo</h2>
-        <div class="empty" style="padding:0 0 8px">This is a basic MHT tracker visualization using synthetic data. It illustrates how candidate track families can grow and compete while following two objects with different motion patterns. The traces are demonstrations, not operational or performance data.</div>
-        <h2>Load another trace</h2>
-        <div class="empty" style="padding:0 0 8px">Optional: load a JSON FrameRecord[] trace.</div>
-        <input type="file" id="fileInput" accept="application/json">
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-// ---------- Synthetic scenario generator (mirrors great/good/okay/miss logic) ----------
-function mulberry32(seed) {
-  return function() {
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-const rng = mulberry32(1337);
-function gauss(std) {
-  const u = 1 - rng(), v = rng();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) * std;
-}
-
-function generateScenario() {
-  const NUM_FRAMES = 80;
-  const objects = [
-    { id: 0, fn: t => [100 + t * 4, 200 + Math.sin(t / 8) * 60] },
-    { id: 1, fn: t => [500 - t * 3.2, 100 + t * 1.5] },
-  ];
-  const MISS_PROB = 0.12, CLUTTER_RATE = 0.6, GREAT=5, GOOD=15, OKAY=25;
-
-  let tracks = []; // {family, x, y, score, misses, confirmed, updated}
-  let familyCounter = 0;
-  const frames = [];
-
-  for (let f = 0; f < NUM_FRAMES; f++) {
-    const dets = [];
-    for (const obj of objects) {
-      if (rng() < MISS_PROB) continue;
-      const [x, y] = obj.fn(f);
-      dets.push([x + gauss(3), y + gauss(3)]);
-    }
-    const clutterCount = rng() < CLUTTER_RATE ? 1 : 0;
-    for (let c = 0; c < clutterCount; c++) {
-      dets.push([rng() * 600, rng() * 300]);
-    }
-
-    tracks.forEach(t => t.updated = false);
-    let newHyps = [];
-
-    for (const [dx, dy] of dets) {
-      let best = null, bestDist = Infinity;
-      for (const t of tracks) {
-        const d = Math.hypot(t.x - dx, t.y - dy);
-        if (d < bestDist) { bestDist = d; best = t; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>MHT Tracking Demo — Adrian Ross</title>
+    <style>
+      :root {
+        --bg: #080b16;
+        --panel: #101426;
+        --panel2: #171d35;
+        --border: #29314c;
+        --text: #f2f4ff;
+        --muted: #a4acc5;
+        --accent: #009999;
+        --pink: #ff6eac;
+        --good: #009999;
+        --warn: #ff6eac;
+        --bad: #ef5b5b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
       }
-      if (best && bestDist < GREAT) {
-        best.x = dx; best.y = dy; best.score += 4; best.misses = 0; best.updated = true;
-      } else if (best && bestDist < GOOD) {
-        newHyps.push({ family: best.family, x: dx, y: dy, score: best.score + 2, misses: 0, updated: true, confirmed: false });
-      } else if (best && bestDist < OKAY) {
-        newHyps.push({ family: best.family, x: dx, y: dy, score: best.score + 0.5, misses: 0, updated: true, confirmed: false });
-        newHyps.push({ family: familyCounter++, x: dx, y: dy, score: 0.5, misses: 0, updated: true, confirmed: false });
-      } else {
-        newHyps.push({ family: familyCounter++, x: dx, y: dy, score: 0.5, misses: 0, updated: true, confirmed: false });
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #f5f7ff;
+          --panel: #ffffff;
+          --panel2: #e8edff;
+          --border: #cbd3ec;
+          --text: #11172b;
+          --muted: #59627a;
+          --accent: #009999;
+          --pink: #f04491;
+        }
       }
-    }
+      :root[data-theme="dark"] {
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        height: 100%;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        min-height: 100%;
+        padding: 12px;
+        gap: 10px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0;
+        font-weight: 600;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .main {
+        display: flex;
+        gap: 12px;
+        flex: 1;
+        min-height: 0;
+        flex-wrap: wrap;
+      }
+      .canvas-wrap {
+        flex: 2;
+        min-width: 320px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        min-height: 380px;
+        height: 100%;
+        align-self: stretch;
+      }
+      canvas {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        border-radius: 6px;
+        background: var(--panel2);
+        touch-action: none;
+      }
+      .side {
+        flex: 1;
+        min-width: 260px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0;
+        height: 100%;
+        overflow-y: auto;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        flex-shrink: 0;
+      }
+      .card h2 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      #trackList {
+        max-height: 220px;
+        overflow-y: auto;
+      }
+      .track-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 4px;
+        border-radius: 6px;
+        font-size: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .track-row:last-child {
+        border-bottom: none;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .track-row .lbl {
+        color: var(--muted);
+        width: 70px;
+        flex-shrink: 0;
+      }
+      .badge {
+        font-size: 10px;
+        padding: 1px 6px;
+        border-radius: 8px;
+        background: var(--panel2);
+        color: var(--muted);
+      }
+      .badge.confirmed {
+        background: rgba(67, 209, 122, 0.15);
+        color: var(--good);
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        background: var(--panel2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      input[type="range"] {
+        flex: 1;
+        min-width: 120px;
+      }
+      .legend {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .legend .sw {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .framecount {
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        color: var(--muted);
+        min-width: 70px;
+        text-align: right;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 12px;
+        padding: 8px 4px;
+      }
+      .app {
+        max-width: 1500px;
+        margin: auto;
+        padding: 20px;
+        height: 100vh;
+        min-height: 560px;
+      }
+      header {
+        padding: 8px 4px 14px;
+        border-bottom: 2px solid var(--accent);
+      }
+      .tracker-header {
+        display: block;
+        flex: 0 0 auto;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        padding: 10px 4px 16px;
+      }
+      .tracker-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .tracker-brand > a:first-child {
+        font:
+          800 20px Manrope,
+          sans-serif;
+        letter-spacing: -2px;
+        color: var(--text);
+      }
+      .tracker-brand > a:first-child span {
+        color: var(--pink);
+      }
+      .tracker-brand h1 {
+        margin: 0;
+        font:
+          700 20px Manrope,
+          sans-serif;
+        color: var(--text);
+      }
+      .tracker-resume {
+        margin-left: auto;
+        border: 1px solid var(--accent);
+        padding: 5px 10px;
+        color: var(--text);
+        font-size: 11px;
+      }
+      .tracker-header .sub {
+        max-width: 850px;
+      }
+      .main {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+      }
+      header h1 {
+        font:
+          700 19px Manrope,
+          sans-serif;
+        letter-spacing: -0.03em;
+      }
+      .sub {
+        max-width: 680px;
+        line-height: 1.55;
+        margin-top: 5px;
+      }
+      .canvas-wrap,
+      .card {
+        border-radius: 2px;
+        border-color: var(--accent);
+        box-shadow: 5px 5px 0 color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+      .canvas-wrap {
+        position: relative;
+      }
+      .canvas-wrap:before {
+        content: "";
+        position: absolute;
+        left: -1px;
+        top: 18px;
+        bottom: 18px;
+        width: 3px;
+        background: var(--pink);
+      }
+      canvas {
+        border-radius: 2px;
+      }
+      button,
+      select,
+      input[type="file"] {
+        font: inherit;
+      }
+      button,
+      select {
+        border-radius: 2px !important;
+        border-color: var(--accent) !important;
+      }
+      button:hover {
+        color: var(--pink);
+      }
+      .trace-select {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .trace-select select {
+        background: var(--panel2);
+        color: var(--text);
+        padding: 6px 8px;
+      }
+      @media (max-width: 650px) {
+        .app {
+          padding: 12px;
+          height: auto;
+          min-height: 100vh;
+        }
+        .main {
+          display: flex;
+          height: auto;
+          min-height: 0;
+        }
+        .canvas-wrap {
+          min-width: 0;
+          width: 100%;
+          min-height: 420px;
+        }
+        .side {
+          min-width: 0;
+          width: 100%;
+          height: auto;
+        }
+        .legend {
+          gap: 7px;
+        }
+      }
+    </style>
 
-    tracks.forEach(t => { if (!t.updated) { t.misses += 1; t.score -= 2 * t.misses; } });
-    tracks = tracks.concat(newHyps).filter(t => t.misses < 7);
-    tracks.forEach(t => { if (t.score >= 6) t.confirmed = true; });
+    <style>
+      :root {
+        --bg: #070914;
+        --panel: #0d1224;
+        --panel2: #141c38;
+        --border: #43527e;
+        --text: #f4f5ff;
+        --muted: #aab4d0;
+        --accent: #009999;
+        --pink: #ff4f9a;
+        --good: #009999;
+        --warn: #ff4f9a;
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #f2f5ff;
+          --panel: #fff;
+          --panel2: #e7edff;
+          --border: #778bc7;
+          --text: #10162b;
+          --muted: #465477;
+          --accent: #009999;
+          --pink: #dc267b;
+          --good: #009999;
+          --warn: #dc267b;
+        }
+      }
+      header {
+        border-bottom: 3px solid var(--accent);
+        box-shadow: 0 3px 0 var(--pink);
+        margin-bottom: 4px;
+        padding-bottom: 17px;
+      }
+      .canvas-wrap {
+        border: 2px solid var(--accent);
+        box-shadow: 7px 7px 0 var(--pink);
+        padding: 10px;
+      }
+      .card {
+        border: 1px solid var(--pink);
+        box-shadow: 4px 4px 0 var(--accent);
+      }
+      #canvas {
+        background: var(--panel2);
+        outline: 1px solid var(--border);
+      }
+      button,
+      select {
+        background: var(--panel2) !important;
+        border: 1px solid var(--pink) !important;
+        color: var(--text) !important;
+        box-shadow: 2px 2px 0 var(--accent);
+        font-weight: 600;
+      }
+      button:hover,
+      select:hover {
+        background: var(--pink) !important;
+        color: #080b16 !important;
+        border-color: var(--pink) !important;
+      }
+      input[type="range"] {
+        accent-color: var(--pink);
+      }
+      .trace-select {
+        color: var(--pink);
+        font-weight: 700;
+      }
+      .trace-select select {
+        min-width: 88px;
+      }
+      .framecount {
+        color: var(--accent);
+      }
+      #trackList .track-row {
+        border-bottom-color: var(--border);
+      }
+      .badge {
+        border: 1px solid var(--border);
+      }
+      .badge.confirmed {
+        background: rgba(0, 153, 153, 0.2);
+        color: #8ce0dc;
+        border-color: var(--accent);
+      }
+      .side .card:first-child h2 {
+        color: var(--pink);
+      }
+      .side .card:nth-child(2) h2 {
+        color: var(--accent);
+      }
+    </style>
 
-    // prune: top-2 per family
-    const byFam = {};
-    tracks.forEach((t, i) => { (byFam[t.family] ??= []).push(i); });
-    const keep = new Set();
-    Object.values(byFam).forEach(idxs => {
-      idxs.sort((a, b) => tracks[b].score - tracks[a].score);
-      idxs.slice(0, 2).forEach(i => keep.add(i));
-    });
-    tracks = tracks.filter((_, i) => keep.has(i));
+    <style>
+      .app {
+        height: auto;
+        min-height: 100vh;
+      }
+      .tracker-header {
+        position: sticky;
+        top: 0;
+        flex: none;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background: var(--bg);
+        padding: 12px 8px 18px;
+        margin: 0 0 6px;
+      }
+      .tracker-heading {
+        display: block;
+      }
+      .tracker-brand {
+        min-height: 34px;
+      }
+      .tracker-header h1 {
+        display: block !important;
+        visibility: visible !important;
+        color: var(--text) !important;
+      }
+      .tracker-header .legend {
+        margin-top: 8px;
+      }
+      .main {
+        height: calc(100vh - 170px);
+        min-height: 500px;
+        flex: none;
+      }
+      @media (max-width: 650px) {
+        .app {
+          height: auto;
+          min-height: 100vh;
+        }
+        .tracker-header {
+          position: relative;
+        }
+        .main {
+          height: auto;
+          min-height: 0;
+          flex: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="tracker-header">
+        <div class="tracker-heading">
+          <div class="tracker-brand">
+            <a href="index.html">AR<span>.</span></a>
+            <h1>MHT Tracker Visualizer</h1>
+            <a class="tracker-resume" href="resume.html">Resume ↗</a>
+          </div>
+          <div class="sub" id="scenario-label">
+            A basic multiple hypothesis tracking (MHT) demo following two
+            synthetic tracks with different motion patterns: one curves, the
+            other moves diagonally. Choose a trace to explore detections, track
+            families, and score history.
+          </div>
+        </div>
+        <div class="legend">
+          <span
+            ><i class="sw" style="background: var(--muted)"></i>ground
+            truth</span
+          >
+          <span><i class="sw" style="background: #ffffff88"></i>detection</span>
+          <span
+            ><i class="sw" style="background: var(--good)"></i>confirmed</span
+          >
+          <span
+            ><i class="sw" style="background: var(--warn)"></i>tentative</span
+          >
+        </div>
+      </header>
 
-    frames.push({
-      frame: f,
-      groundTruth: objects.map(o => o.fn(f)),
-      detections: dets,
-      tracks: tracks.map(t => ({ family: t.family, score: +t.score.toFixed(2), x: t.x, y: t.y, confirmed: t.confirmed, misses: t.misses }))
-    });
-  }
-  return frames;
-}
+      <div class="main">
+        <div class="canvas-wrap">
+          <canvas id="canvas"></canvas>
+          <div class="controls" style="margin-top: 8px">
+            <label class="trace-select" for="traceSelect"
+              >Trace
+              <select
+                id="traceSelect"
+                aria-label="Choose one of three synthetic tracking traces"
+              >
+                <option value="trace.json">Trace 1</option>
+                <option value="trace2.json">Trace 2</option>
+                <option value="trace3.json">Trace 3</option>
+              </select>
+            </label>
+            <button id="playBtn">▶ Play</button>
+            <button id="stepBack">◀ Step</button>
+            <button id="stepFwd">Step ▶</button>
+            <input type="range" id="scrub" min="0" max="0" value="0" />
+            <span class="framecount" id="frameLabel">0 / 0</span>
+            <select
+              id="speed"
+              style="
+                background: var(--panel2);
+                color: var(--text);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 6px;
+              "
+            >
+              <option value="400">0.5x</option>
+              <option value="200" selected>1x</option>
+              <option value="80">2.5x</option>
+              <option value="30">6x</option>
+            </select>
+          </div>
+        </div>
 
-// ---------- Playback state ----------
-let frames = [];
-let trailByFamily = {}; // family -> [[x,y],...] for drawing paths
-let current = 0, playing = false, timer = null;
+        <div class="side">
+          <div class="card">
+            <h2>Live tracks — this frame</h2>
+            <div id="trackList"></div>
+          </div>
+          <div class="card" style="flex-shrink: 0">
+            <h2>Score history (all families)</h2>
+            <canvas
+              id="scoreChart"
+              style="
+                width: 100%;
+                height: 140px;
+                max-height: 140px;
+                background: var(--panel2);
+                border-radius: 6px;
+              "
+            ></canvas>
+          </div>
+          <div class="card">
+            <h2>About this demo</h2>
+            <div class="empty" style="padding: 0 0 8px">
+              This is a basic MHT tracker visualization using synthetic data. It
+              illustrates how candidate track families can grow and compete
+              while following two objects with different motion patterns. The
+              traces are demonstrations, not operational or performance data.
+            </div>
+            <h2>Load another trace</h2>
+            <div class="empty" style="padding: 0 0 8px">
+              Optional: load a JSON FrameRecord[] trace.
+            </div>
+            <input type="file" id="fileInput" accept="application/json" />
+          </div>
+        </div>
+      </div>
+    </div>
 
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-const scoreCanvas = document.getElementById('scoreChart');
-const sctx = scoreCanvas.getContext('2d');
-const scrub = document.getElementById('scrub');
-const frameLabel = document.getElementById('frameLabel');
-const trackList = document.getElementById('trackList');
-const playBtn = document.getElementById('playBtn');
+    <script>
+      function mulberry32(seed) {
+        return function () {
+          seed |= 0;
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rng = mulberry32(1337);
+      function gauss(std) {
+        const u = 1 - rng(),
+          v = rng();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) * std;
+      }
 
-function familyColor(fam) {
-  const hue = (fam * 67) % 360;
-  return `hsl(${hue}, 70%, 55%)`;
-}
+      function generateScenario() {
+        const NUM_FRAMES = 80;
+        const objects = [
+          { id: 0, fn: (t) => [100 + t * 4, 200 + Math.sin(t / 8) * 60] },
+          { id: 1, fn: (t) => [500 - t * 3.2, 100 + t * 1.5] },
+        ];
+        const MISS_PROB = 0.12,
+          CLUTTER_RATE = 0.6,
+          GREAT = 5,
+          GOOD = 15,
+          OKAY = 25;
 
-function resizeCanvas() {
-  const r = canvas.getBoundingClientRect();
-  canvas.width = r.width * devicePixelRatio; canvas.height = r.height * devicePixelRatio;
-  const r2 = scoreCanvas.getBoundingClientRect();
-  scoreCanvas.width = r2.width * devicePixelRatio; scoreCanvas.height = r2.height * devicePixelRatio;
-}
+        let tracks = [];
+        let familyCounter = 0;
+        const frames = [];
 
-function computeTrails(upTo) {
-  const trails = {};
-  for (let i = 0; i <= upTo; i++) {
-    for (const t of frames[i].tracks) {
-      (trails[t.family] ??= []).push([t.x, t.y]);
-    }
-  }
-  return trails;
-}
+        for (let f = 0; f < NUM_FRAMES; f++) {
+          const dets = [];
+          for (const obj of objects) {
+            if (rng() < MISS_PROB) continue;
+            const [x, y] = obj.fn(f);
+            dets.push([x + gauss(3), y + gauss(3)]);
+          }
+          const clutterCount = rng() < CLUTTER_RATE ? 1 : 0;
+          for (let c = 0; c < clutterCount; c++) {
+            dets.push([rng() * 600, rng() * 300]);
+          }
 
-function render() {
-  scrub.max = frames.length - 1;
-  scrub.value = current;
-  frameLabel.textContent = `${current} / ${frames.length - 1}`;
+          tracks.forEach((t) => (t.updated = false));
+          let newHyps = [];
 
-  const fr = frames[current];
-  const W = canvas.width, H = canvas.height;
-  ctx.clearRect(0, 0, W, H);
-  const sx = W / 600, sy = H / 300;
+          for (const [dx, dy] of dets) {
+            let best = null,
+              bestDist = Infinity;
+            for (const t of tracks) {
+              const d = Math.hypot(t.x - dx, t.y - dy);
+              if (d < bestDist) {
+                bestDist = d;
+                best = t;
+              }
+            }
+            if (best && bestDist < GREAT) {
+              best.x = dx;
+              best.y = dy;
+              best.score += 4;
+              best.misses = 0;
+              best.updated = true;
+            } else if (best && bestDist < GOOD) {
+              newHyps.push({
+                family: best.family,
+                x: dx,
+                y: dy,
+                score: best.score + 2,
+                misses: 0,
+                updated: true,
+                confirmed: false,
+              });
+            } else if (best && bestDist < OKAY) {
+              newHyps.push({
+                family: best.family,
+                x: dx,
+                y: dy,
+                score: best.score + 0.5,
+                misses: 0,
+                updated: true,
+                confirmed: false,
+              });
+              newHyps.push({
+                family: familyCounter++,
+                x: dx,
+                y: dy,
+                score: 0.5,
+                misses: 0,
+                updated: true,
+                confirmed: false,
+              });
+            } else {
+              newHyps.push({
+                family: familyCounter++,
+                x: dx,
+                y: dy,
+                score: 0.5,
+                misses: 0,
+                updated: true,
+                confirmed: false,
+              });
+            }
+          }
 
-  // ground truth
-  ctx.strokeStyle = 'rgba(150,155,170,0.5)';
-  fr.groundTruth.forEach(([x, y]) => {
-    ctx.beginPath();
-    ctx.arc(x * sx, y * sy, 4 * devicePixelRatio, 0, Math.PI * 2);
-    ctx.stroke();
-  });
+          tracks.forEach((t) => {
+            if (!t.updated) {
+              t.misses += 1;
+              t.score -= 2 * t.misses;
+            }
+          });
+          tracks = tracks.concat(newHyps).filter((t) => t.misses < 7);
+          tracks.forEach((t) => {
+            if (t.score >= 6) t.confirmed = true;
+          });
 
-  // family trails
-  const trails = computeTrails(current);
-  Object.entries(trails).forEach(([fam, pts]) => {
-    ctx.strokeStyle = familyColor(fam) + '66';
-    ctx.lineWidth = 1.5 * devicePixelRatio;
-    ctx.beginPath();
-    pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x * sx, y * sy) : ctx.lineTo(x * sx, y * sy));
-    ctx.stroke();
-  });
+          const byFam = {};
+          tracks.forEach((t, i) => {
+            (byFam[t.family] ??= []).push(i);
+          });
+          const keep = new Set();
+          Object.values(byFam).forEach((idxs) => {
+            idxs.sort((a, b) => tracks[b].score - tracks[a].score);
+            idxs.slice(0, 2).forEach((i) => keep.add(i));
+          });
+          tracks = tracks.filter((_, i) => keep.has(i));
 
-  // detections
-  fr.detections.forEach(([x, y]) => {
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.beginPath();
-    ctx.arc(x * sx, y * sy, 3 * devicePixelRatio, 0, Math.PI * 2);
-    ctx.fill();
-  });
+          frames.push({
+            frame: f,
+            groundTruth: objects.map((o) => o.fn(f)),
+            detections: dets,
+            tracks: tracks.map((t) => ({
+              family: t.family,
+              score: +t.score.toFixed(2),
+              x: t.x,
+              y: t.y,
+              confirmed: t.confirmed,
+              misses: t.misses,
+            })),
+          });
+        }
+        return frames;
+      }
 
-  // tracks
-  fr.tracks.forEach(t => {
-    ctx.fillStyle = familyColor(t.family);
-    ctx.beginPath();
-    ctx.arc(t.x * sx, t.y * sy, (t.confirmed ? 6 : 4) * devicePixelRatio, 0, Math.PI * 2);
-    ctx.fill();
-    if (t.confirmed) {
-      ctx.strokeStyle = 'var(--good)'; ctx.lineWidth = 2 * devicePixelRatio;
-      ctx.stroke();
-    }
-  });
+      let frames = [];
+      let trailByFamily = {};
+      let current = 0,
+        playing = false,
+        timer = null;
 
-  // sidebar list
-  if (fr.tracks.length === 0) {
-    trackList.innerHTML = '<div class="empty">No live tracks this frame</div>';
-  } else {
-    trackList.innerHTML = fr.tracks
-      .slice().sort((a, b) => b.score - a.score)
-      .map(t => `
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      const scoreCanvas = document.getElementById("scoreChart");
+      const sctx = scoreCanvas.getContext("2d");
+      const scrub = document.getElementById("scrub");
+      const frameLabel = document.getElementById("frameLabel");
+      const trackList = document.getElementById("trackList");
+      const playBtn = document.getElementById("playBtn");
+
+      function familyColor(fam) {
+        const hue = (fam * 67) % 360;
+        return `hsl(${hue}, 70%, 55%)`;
+      }
+
+      function resizeCanvas() {
+        const r = canvas.getBoundingClientRect();
+        canvas.width = r.width * devicePixelRatio;
+        canvas.height = r.height * devicePixelRatio;
+        const r2 = scoreCanvas.getBoundingClientRect();
+        scoreCanvas.width = r2.width * devicePixelRatio;
+        scoreCanvas.height = r2.height * devicePixelRatio;
+      }
+
+      function computeTrails(upTo) {
+        const trails = {};
+        for (let i = 0; i <= upTo; i++) {
+          for (const t of frames[i].tracks) {
+            (trails[t.family] ??= []).push([t.x, t.y]);
+          }
+        }
+        return trails;
+      }
+
+      function render() {
+        scrub.max = frames.length - 1;
+        scrub.value = current;
+        frameLabel.textContent = `${current} / ${frames.length - 1}`;
+
+        const fr = frames[current];
+        const W = canvas.width,
+          H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        const sx = W / 600,
+          sy = H / 300;
+
+        ctx.strokeStyle = "rgba(150,155,170,0.5)";
+        fr.groundTruth.forEach(([x, y]) => {
+          ctx.beginPath();
+          ctx.arc(x * sx, y * sy, 4 * devicePixelRatio, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        const trails = computeTrails(current);
+        Object.entries(trails).forEach(([fam, pts]) => {
+          ctx.strokeStyle = familyColor(fam) + "66";
+          ctx.lineWidth = 1.5 * devicePixelRatio;
+          ctx.beginPath();
+          pts.forEach(([x, y], i) =>
+            i === 0 ? ctx.moveTo(x * sx, y * sy) : ctx.lineTo(x * sx, y * sy),
+          );
+          ctx.stroke();
+        });
+
+        fr.detections.forEach(([x, y]) => {
+          ctx.fillStyle = "rgba(255,255,255,0.35)";
+          ctx.beginPath();
+          ctx.arc(x * sx, y * sy, 3 * devicePixelRatio, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        fr.tracks.forEach((t) => {
+          ctx.fillStyle = familyColor(t.family);
+          ctx.beginPath();
+          ctx.arc(
+            t.x * sx,
+            t.y * sy,
+            (t.confirmed ? 6 : 4) * devicePixelRatio,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+          if (t.confirmed) {
+            ctx.strokeStyle = "var(--good)";
+            ctx.lineWidth = 2 * devicePixelRatio;
+            ctx.stroke();
+          }
+        });
+
+        if (fr.tracks.length === 0) {
+          trackList.innerHTML =
+            '<div class="empty">No live tracks this frame</div>';
+        } else {
+          trackList.innerHTML = fr.tracks
+            .slice()
+            .sort((a, b) => b.score - a.score)
+            .map(
+              (t) => `
         <div class="track-row">
           <span class="dot" style="background:${familyColor(t.family)}"></span>
           <span class="lbl">fam ${t.family}</span>
           <span>score ${t.score}</span>
-          <span class="badge ${t.confirmed ? 'confirmed' : ''}">${t.confirmed ? 'confirmed' : 'tentative'}</span>
+          <span class="badge ${t.confirmed ? "confirmed" : ""}">${t.confirmed ? "confirmed" : "tentative"}</span>
           <span class="badge">${t.misses} miss</span>
-        </div>`).join('');
-  }
+        </div>`,
+            )
+            .join("");
+        }
 
-  renderScoreChart();
-}
+        renderScoreChart();
+      }
 
-function renderScoreChart() {
-  const W = scoreCanvas.width, H = scoreCanvas.height;
-  sctx.clearRect(0, 0, W, H);
-  const byFam = {};
-  for (let i = 0; i <= current; i++) {
-    for (const t of frames[i].tracks) (byFam[t.family] ??= []).push([i, t.score]);
-  }
-  const allScores = Object.values(byFam).flat().map(p => p[1]);
-  const minS = Math.min(0, ...allScores), maxS = Math.max(6, ...allScores);
-  const xScale = i => (i / Math.max(1, frames.length - 1)) * W;
-  const yScale = s => H - ((s - minS) / (maxS - minS || 1)) * H;
+      function renderScoreChart() {
+        const W = scoreCanvas.width,
+          H = scoreCanvas.height;
+        sctx.clearRect(0, 0, W, H);
+        const byFam = {};
+        for (let i = 0; i <= current; i++) {
+          for (const t of frames[i].tracks)
+            (byFam[t.family] ??= []).push([i, t.score]);
+        }
+        const allScores = Object.values(byFam)
+          .flat()
+          .map((p) => p[1]);
+        const minS = Math.min(0, ...allScores),
+          maxS = Math.max(6, ...allScores);
+        const xScale = (i) => (i / Math.max(1, frames.length - 1)) * W;
+        const yScale = (s) => H - ((s - minS) / (maxS - minS || 1)) * H;
 
-  Object.entries(byFam).forEach(([fam, pts]) => {
-    sctx.strokeStyle = familyColor(fam);
-    sctx.lineWidth = 1.5 * devicePixelRatio;
-    sctx.beginPath();
-    pts.forEach(([i, s], idx) => idx === 0 ? sctx.moveTo(xScale(i), yScale(s)) : sctx.lineTo(xScale(i), yScale(s)));
-    sctx.stroke();
-  });
-}
+        Object.entries(byFam).forEach(([fam, pts]) => {
+          sctx.strokeStyle = familyColor(fam);
+          sctx.lineWidth = 1.5 * devicePixelRatio;
+          sctx.beginPath();
+          pts.forEach(([i, s], idx) =>
+            idx === 0
+              ? sctx.moveTo(xScale(i), yScale(s))
+              : sctx.lineTo(xScale(i), yScale(s)),
+          );
+          sctx.stroke();
+        });
+      }
 
-function setPlaying(p) {
-  playing = p;
-  playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
-  if (playing) tick(); else clearTimeout(timer);
-}
-function tick() {
-  if (!playing) return;
-  current = (current + 1) % frames.length;
-  render();
-  timer = setTimeout(tick, +document.getElementById('speed').value);
-}
+      function setPlaying(p) {
+        playing = p;
+        playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+        if (playing) tick();
+        else clearTimeout(timer);
+      }
+      function tick() {
+        if (!playing) return;
+        current = (current + 1) % frames.length;
+        render();
+        timer = setTimeout(tick, +document.getElementById("speed").value);
+      }
 
-playBtn.onclick = () => setPlaying(!playing);
-document.getElementById('stepFwd').onclick = () => { setPlaying(false); current = Math.min(frames.length - 1, current + 1); render(); };
-document.getElementById('stepBack').onclick = () => { setPlaying(false); current = Math.max(0, current - 1); render(); };
-scrub.oninput = () => { setPlaying(false); current = +scrub.value; render(); };
+      playBtn.onclick = () => setPlaying(!playing);
+      document.getElementById("stepFwd").onclick = () => {
+        setPlaying(false);
+        current = Math.min(frames.length - 1, current + 1);
+        render();
+      };
+      document.getElementById("stepBack").onclick = () => {
+        setPlaying(false);
+        current = Math.max(0, current - 1);
+        render();
+      };
+      scrub.oninput = () => {
+        setPlaying(false);
+        current = +scrub.value;
+        render();
+      };
 
-// Normalizes either the simple demo schema ([x,y] arrays) or the real
-// Rust simulator schema (objects with named fields) into the internal
-// {groundTruth:[[x,y]], detections:[[x,y]], tracks:[{family,score,x,y,confirmed,misses}]} shape.
-function normalizeFrame(f) {
-  const gt = (f.ground_truth || f.groundTruth || []).map(g =>
-    Array.isArray(g) ? g : [g.x, g.y]
-  );
-  const dets = (f.detections || []).map(d =>
-    Array.isArray(d) ? d : [d.x, d.y]
-  );
-  const detMeta = (f.detections || []).map(d =>
-    Array.isArray(d) ? { isClutter: false } : { isClutter: !!d.is_clutter, sourceObject: d.source_object }
-  );
-  const tracks = (f.tracks || []).map(t => ({
-    family: t.family,
-    score: t.score,
-    x: t.x,
-    y: t.y,
-    confirmed: 'confirmed' in t ? t.confirmed : t.track_type === 'Confirmed',
-    misses: 'misses' in t ? t.misses : t.missed_frames,
-  }));
-  return { frame: f.frame, groundTruth: gt, detections: dets, detMeta, tracks };
-}
+      function normalizeFrame(f) {
+        const gt = (f.ground_truth || f.groundTruth || []).map((g) =>
+          Array.isArray(g) ? g : [g.x, g.y],
+        );
+        const dets = (f.detections || []).map((d) =>
+          Array.isArray(d) ? d : [d.x, d.y],
+        );
+        const detMeta = (f.detections || []).map((d) =>
+          Array.isArray(d)
+            ? { isClutter: false }
+            : { isClutter: !!d.is_clutter, sourceObject: d.source_object },
+        );
+        const tracks = (f.tracks || []).map((t) => ({
+          family: t.family,
+          score: t.score,
+          x: t.x,
+          y: t.y,
+          confirmed:
+            "confirmed" in t ? t.confirmed : t.track_type === "Confirmed",
+          misses: "misses" in t ? t.misses : t.missed_frames,
+        }));
+        return {
+          frame: f.frame,
+          groundTruth: gt,
+          detections: dets,
+          detMeta,
+          tracks,
+        };
+      }
 
+      async function loadTrace(filename) {
+        setPlaying(false);
+        try {
+          const response = await fetch(filename);
+          if (!response.ok) throw new Error(`Could not load ${filename}`);
+          const data = await response.json();
+          if (!Array.isArray(data) || !data.length || !("tracks" in data[0]))
+            throw new Error("Unexpected trace format");
+          frames = data.map(normalizeFrame);
+          current = 0;
+          document.getElementById("scenario-label").textContent =
+            `${filename}: basic MHT demo following two synthetic tracks with different motion patterns. Step through detections, candidate track families, and score history.`;
+          render();
+        } catch (err) {
+          frames = generateScenario().map(normalizeFrame);
+          current = 0;
+          document.getElementById("scenario-label").textContent =
+            "Could not load the selected JSON trace. Showing the built-in synthetic demo with two different motion patterns.";
+          render();
+        }
+      }
 
-async function loadTrace(filename) {
-  setPlaying(false);
-  try {
-    const response = await fetch(filename);
-    if (!response.ok) throw new Error(`Could not load ${filename}`);
-    const data = await response.json();
-    if (!Array.isArray(data) || !data.length || !('tracks' in data[0])) throw new Error('Unexpected trace format');
-    frames = data.map(normalizeFrame);
-    current = 0;
-    document.getElementById('scenario-label').textContent = `${filename}: basic MHT demo following two synthetic tracks with different motion patterns. Step through detections, candidate track families, and score history.`;
-    render();
-  } catch (err) {
-    frames = generateScenario().map(normalizeFrame);
-    current = 0;
-    document.getElementById('scenario-label').textContent = 'Could not load the selected JSON trace. Showing the built-in synthetic demo with two different motion patterns.';
-    render();
-  }
-}
+      document
+        .getElementById("traceSelect")
+        .addEventListener("change", (e) => loadTrace(e.target.value));
 
-document.getElementById('traceSelect').addEventListener('change', e => loadTrace(e.target.value));
+      document.getElementById("fileInput").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (Array.isArray(data) && data.length && "tracks" in data[0]) {
+            frames = data.map(normalizeFrame);
+            current = 0;
+            document.getElementById("scenario-label").textContent =
+              `Loaded trace: ${file.name} (${frames.length} frames)`;
+            render();
+          } else {
+            alert("JSON does not look like a FrameRecord[] trace.");
+          }
+        } catch (err) {
+          alert("Failed to parse file: " + err.message);
+        }
+      };
 
-document.getElementById('fileInput').onchange = async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    const text = await file.text();
-    const data = JSON.parse(text);
-    if (Array.isArray(data) && data.length && 'tracks' in data[0]) {
-      frames = data.map(normalizeFrame);
-      current = 0;
-      document.getElementById('scenario-label').textContent = `Loaded trace: ${file.name} (${frames.length} frames)`;
-      render();
-    } else {
-      alert('JSON does not look like a FrameRecord[] trace.');
-    }
-  } catch (err) {
-    alert('Failed to parse file: ' + err.message);
-  }
-};
-
-window.addEventListener('resize', () => { resizeCanvas(); render(); });
-resizeCanvas();
-loadTrace(document.getElementById('traceSelect').value);
-</script>
-</body>
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        render();
+      });
+      resizeCanvas();
+      loadTrace(document.getElementById("traceSelect").value);
+    </script>
+  </body>
 </html>

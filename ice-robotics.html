@@ -1,64 +1,206 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Adrian Ross and I.C.E. Robotics, FIRST Tech Challenge team 11329 in Bloomington, Indiana.">
-  <meta property="og:title" content="I.C.E. Robotics — Adrian Ross">
-  <meta property="og:description" content="FTC team 11329, robotics software and controls, video, and public team stats.">
-  <title>I.C.E. Robotics — Adrian Ross</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <a class="wordmark" href="index.html" aria-label="Adrian Ross, home">AR<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="experience.html">Work</a><a href="ice-robotics.html" aria-current="page">ICE Robotics</a><a href="MHT%20Tracker%20Visualizer.html">Tracker demo</a><a href="about.html">About</a><a href="course-plan.html">Course plan</a><a href="resume.html">Resume</a></nav>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
-  </header>
-  <main id="main">
-    <section class="hero ice-hero">
-      <p class="eyebrow"><span class="status-dot"></span> FTC TEAM 11329 · BLOOMINGTON, INDIANA</p>
-      <h1>I.C.E. Robotics<span class="accent">.</span></h1>
-      <p class="hero-role">Software, controls, and autonomous systems</p>
-      <p class="hero-copy">Competitive robotics is where I learned to connect algorithms to real machines. I.C.E. Robotics is the FIRST Tech Challenge team associated with The Quadrangles in Bloomington.</p>
-      <div class="hero-actions"><a class="button button-primary" href="#team-video">Watch team video <span aria-hidden="true">↓</span></a><a class="button button-outline" href="https://www.thequadrangles.org/" target="_blank" rel="noreferrer">The Quadrangles ↗</a><a class="text-link" href="https://ftcscout.org/teams/11329" target="_blank" rel="noreferrer">FTC Scout stats ↗</a></div>
-    </section>
-    <section class="section" id="team-video">
-      <div class="section-heading"><span class="section-number">01</span><h2>On the field</h2></div>
-      <div class="section-content">
-        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/2dRECwNYJk4" title="I.C.E. Robotics team video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-        <p class="video-caption">A look at I.C.E. Robotics in action. Video hosted on YouTube.</p>
-        <div class="robot-gallery"><figure class="portfolio-image"><img src="Photo%20Album/HAILSTORM-robot.jpg" alt="Hailstorm, an I.C.E. Robotics competition robot" loading="lazy"><figcaption>Hailstorm · I.C.E. Robotics</figcaption></figure><figure class="portfolio-image"><img src="Photo%20Album/ICEBERG-ICE-robot.png" alt="Iceberg, an I.C.E. Robotics competition robot" loading="lazy"><figcaption>Iceberg · I.C.E. Robotics</figcaption></figure></div>
-      <p class="context-placeholder" aria-label="Personal contribution to I.C.E. Robotics to add"></p></div>
-    </section>
-    <section class="section">
-      <div class="section-heading"><span class="section-number">02</span><h2>Team snapshot</h2></div>
-      <div class="section-content">
-        <p class="lead">A Bloomington FTC team building, programming, and competing together.</p>
-        <p>The Quadrangles describes I.C.E. Robotics as its FIRST Tech Challenge sister team. The team gives younger and less experienced students a place to design, build, and compete while learning engineering and teamwork.</p>
-        <div class="stats-grid" aria-label="I.C.E. Robotics 2025–26 season statistics">
-          <div class="stat-card"><strong>41–6–0</strong><span>2025–26 record</span></div>
-          <div class="stat-card"><strong>8</strong><span>events</span></div>
-          <div class="stat-card"><strong>221.3</strong><span>best NP OPR</span></div>
-          <div class="stat-card"><strong>14</strong><span>awards</span></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Adrian Ross and I.C.E. Robotics, FIRST Tech Challenge team 11329 in Bloomington, Indiana."
+    />
+    <meta property="og:title" content="I.C.E. Robotics — Adrian Ross" />
+    <meta
+      property="og:description"
+      content="FTC team 11329, robotics software and controls, video, and public team stats."
+    />
+    <title>I.C.E. Robotics — Adrian Ross</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="wordmark" href="index.html" aria-label="Adrian Ross, home"
+        >AR<span>.</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="experience.html">Work</a
+        ><a href="ice-robotics.html" aria-current="page">ICE Robotics</a
+        ><a href="MHT%20Tracker%20Visualizer.html">Tracker demo</a
+        ><a href="about.html">About</a><a href="course-plan.html">Course plan</a
+        ><a href="resume.html">Resume</a>
+      </nav>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true">☾</span
+        ><span class="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main id="main">
+      <section class="hero ice-hero">
+        <p class="eyebrow">
+          <span class="status-dot"></span> FTC TEAM 11329 · BLOOMINGTON, INDIANA
+        </p>
+        <h1>I.C.E. Robotics<span class="accent">.</span></h1>
+        <p class="hero-role">Software, controls, and autonomous systems</p>
+        <p class="hero-copy">
+          Competitive robotics is where I learned to connect algorithms to real
+          machines. I.C.E. Robotics is the FIRST Tech Challenge team associated
+          with The Quadrangles in Bloomington.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#team-video"
+            >Watch team video <span aria-hidden="true">↓</span></a
+          ><a
+            class="button button-outline"
+            href="https://www.thequadrangles.org/"
+            target="_blank"
+            rel="noreferrer"
+            >The Quadrangles ↗</a
+          ><a
+            class="text-link"
+            href="https://ftcscout.org/teams/11329"
+            target="_blank"
+            rel="noreferrer"
+            >FTC Scout stats ↗</a
+          >
         </div>
-        <p class="stats-note">Team statistics for the 2025–26 DECODE season, as listed by FTC Scout. Results change by season; see the source for current details.</p>
-        <a class="text-link source-link" href="https://ftcscout.org/teams/11329" target="_blank" rel="noreferrer">View team 11329 on FTC Scout ↗</a>
-      </div>
-    </section>
-    <section class="section">
-      <div class="section-heading"><span class="section-number">03</span><h2>My connection</h2></div>
-      <div class="section-content">
-        <p class="lead">Robotics gave me a place to own software all the way from an idea to a robot on the field.</p>
-        <p>As a software and controls lead in FTC/FRC, I worked on autonomous behaviors, closed-loop control, state-machine architecture, and computer-vision pipelines. That experience shaped how I approach engineering: reason carefully, build for real constraints, test with the full system, and keep improving from what happens on the field.</p>
-        <div class="skills"><span>Java</span><span>OpenCV</span><span>Computer vision</span><span>Closed-loop control</span><span>Autonomous systems</span><span>State machines</span></div>
-        <div class="external-links"><a class="button button-outline" href="https://www.thequadrangles.org/" target="_blank" rel="noreferrer">Visit The Quadrangles <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://ftcscout.org/teams/11329" target="_blank" rel="noreferrer">Team 11329 stats <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-    <section class="contact"><span class="section-number">04 / MORE WORK</span><h2>Explore the rest<br>of my portfolio.</h2><a class="contact-link" href="index.html">Back to Adrian’s portfolio <span aria-hidden="true">↗</span></a></section>
-  </main>
-  <footer><span>© <span id="year"></span> Adrian Ross</span><span>I.C.E. ROBOTICS · FTC 11329</span><a href="#main">BACK TO TOP &uarr;&#xfe0e;</a></footer>
-</body>
+      </section>
+      <section class="section" id="team-video">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <h2>On the field</h2>
+        </div>
+        <div class="section-content">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/2dRECwNYJk4"
+              title="I.C.E. Robotics team video"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="video-caption">
+            A look at I.C.E. Robotics in action. Video hosted on YouTube.
+          </p>
+          <div class="robot-gallery">
+            <figure class="portfolio-image">
+              <img
+                src="Photo%20Album/HAILSTORM-robot.jpg"
+                alt="Hailstorm, an I.C.E. Robotics competition robot"
+                loading="lazy"
+              />
+              <figcaption>Hailstorm · I.C.E. Robotics</figcaption>
+            </figure>
+            <figure class="portfolio-image">
+              <img
+                src="Photo%20Album/ICEBERG-ICE-robot.png"
+                alt="Iceberg, an I.C.E. Robotics competition robot"
+                loading="lazy"
+              />
+              <figcaption>Iceberg · I.C.E. Robotics</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <h2>Team snapshot</h2>
+        </div>
+        <div class="section-content">
+          <p class="lead">
+            A Bloomington FTC team building, programming, and competing
+            together.
+          </p>
+          <p>
+            The Quadrangles describes I.C.E. Robotics as its FIRST Tech
+            Challenge sister team. The team gives younger and less experienced
+            students a place to design, build, and compete while learning
+            engineering and teamwork.
+          </p>
+          <div
+            class="stats-grid"
+            aria-label="I.C.E. Robotics 2025–26 season statistics"
+          >
+            <div class="stat-card">
+              <strong>41–6–0</strong><span>2025–26 record</span>
+            </div>
+            <div class="stat-card"><strong>8</strong><span>events</span></div>
+            <div class="stat-card">
+              <strong>221.3</strong><span>best NP OPR</span>
+            </div>
+            <div class="stat-card"><strong>14</strong><span>awards</span></div>
+          </div>
+          <p class="stats-note">
+            Team statistics for the 2025–26 DECODE season, as listed by FTC
+            Scout. Results change by season; see the source for current details.
+          </p>
+          <a
+            class="text-link source-link"
+            href="https://ftcscout.org/teams/11329"
+            target="_blank"
+            rel="noreferrer"
+            >View team 11329 on FTC Scout ↗</a
+          >
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <h2>My connection</h2>
+        </div>
+        <div class="section-content">
+          <p class="lead">
+            Robotics gave me a place to own software all the way from an idea to
+            a robot on the field.
+          </p>
+          <p>
+            As a software and controls lead in FTC/FRC, I worked on autonomous
+            behaviors, closed-loop control, state-machine architecture, and
+            computer-vision pipelines. That experience shaped how I approach
+            engineering: reason carefully, build for real constraints, test with
+            the full system, and keep improving from what happens on the field.
+          </p>
+          <div class="skills">
+            <span>Java</span><span>OpenCV</span><span>Computer vision</span
+            ><span>Closed-loop control</span><span>Autonomous systems</span
+            ><span>State machines</span>
+          </div>
+          <div class="external-links">
+            <a
+              class="button button-outline"
+              href="https://www.thequadrangles.org/"
+              target="_blank"
+              rel="noreferrer"
+              >Visit The Quadrangles <span aria-hidden="true">↗</span></a
+            ><a
+              class="button button-outline"
+              href="https://ftcscout.org/teams/11329"
+              target="_blank"
+              rel="noreferrer"
+              >Team 11329 stats <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="contact">
+        <span class="section-number">04 / MORE WORK</span>
+        <h2>Explore the rest<br />of my portfolio.</h2>
+        <a class="contact-link" href="index.html"
+          >Back to Adrian’s portfolio <span aria-hidden="true">↗</span></a
+        >
+      </section>
+    </main>
+    <footer>
+      <span>© <span id="year"></span> Adrian Ross</span
+      ><span>I.C.E. ROBOTICS · FTC 11329</span
+      ><a href="#main">BACK TO TOP &uarr;&#xfe0e;</a>
+    </footer>
+  </body>
 </html>
