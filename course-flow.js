@@ -12,7 +12,8 @@ for (const board of document.querySelectorAll(".flow-board")) {
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
 
-    const color = getComputedStyle(board).getPropertyValue("--route").trim();
+    const boardStyle = getComputedStyle(board);
+    const color = boardStyle.getPropertyValue("--route").trim();
     const arrowWidth = width < 540 ? 15 : 18;
     const bounds = Object.fromEntries(
       Object.entries(cards).map(([id, card]) => {
@@ -44,7 +45,7 @@ for (const board of document.querySelectorAll(".flow-board")) {
 
     for (const { from, to, kind, route, sameRow } of edges) {
       const path = new Path2D();
-      const headLength = arrowWidth * 1.25;
+      let headLength = arrowWidth * 1.25;
       let tipX;
       let tipY;
       let angle;
@@ -53,14 +54,10 @@ for (const board of document.querySelectorAll(".flow-board")) {
         // Route long connectors through a clear gap between or beside cards.
         const outerRight = route === "right";
         const entersFromLeft = !outerRight;
-        const rails = {
-          left: arrowWidth / 2 + 3,
-          right: width - arrowWidth / 2 - 3,
-          "center-left": width / 2 - arrowWidth * 0.55,
-          "center-right": width / 2 + arrowWidth * 0.55,
-        };
-        const rail = rails[route];
+        const rail = outerRight ? width - arrowWidth / 2 - 3
+          : from.left - parseFloat(boardStyle.columnGap) / 2;
         tipX = outerRight ? to.right + 2 : to.left - 2;
+        headLength = Math.min(headLength, Math.abs(rail - tipX) + 3);
         tipY = to.y - arrowWidth * 0.65;
         angle = entersFromLeft ? 0 : Math.PI;
 

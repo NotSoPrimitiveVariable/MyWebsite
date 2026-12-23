@@ -1682,6 +1682,28 @@ footer a {
   height: 100%;
   pointer-events: none;
 }
+.flow-math .flow-board {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(18px, 5vw, 66px);
+  padding-inline: clamp(12px, 4vw, 60px);
+}
+.flow-math .node-left,
+.flow-math .node-center,
+.flow-math .node-right {
+  width: 100%;
+  max-width: none;
+}
+.flow-math .node-center {
+  grid-column: 2;
+}
+.flow-math .node-right {
+  grid-column: 3;
+}
+@media (max-width: 540px) {
+  .flow-math .course-node {
+    padding-inline: 6px;
+  }
+}
 .course-node {
   position: relative;
   grid-row: var(--row);
