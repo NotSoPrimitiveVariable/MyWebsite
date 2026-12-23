@@ -44,13 +44,24 @@
     </header>
     <main id="main">
       <section class="hero course-hero">
-        <p class="eyebrow"><a href="about.html#education">ABOUT / EDUCATION</a></p>
-        <h1>Course map<span class="accent">.</span></h1>
-        <p class="hero-copy">
-          Explore how the courses in my Computer Science and Mathematics (applied mathematics option)
-          degrees connect at Indiana University Bloomington. Future terms
-          describe my plan and can change.
-        </p>
+        <div class="course-hero-intro">
+          <div>
+            <p class="eyebrow"><a href="about.html#education">ABOUT / EDUCATION</a></p>
+            <h1>Course map<span class="accent">.</span></h1>
+            <p class="hero-copy">
+              Explore how the courses in my Computer Science and Mathematics (applied mathematics option)
+              degrees connect at Indiana University Bloomington. Future terms
+              describe my plan and can change.
+            </p>
+          </div>
+          <section class="gpa-feature course-gpa" aria-labelledby="course-gpa-title">
+            <div>
+              <h2 id="course-gpa-title">Estimated GPA</h2>
+              <p class="project-kicker">UNOFFICIAL</p>
+            </div>
+            <p class="course-gpa-value"><strong>3.64</strong><span>4.00 scale</span></p>
+          </section>
+        </div>
         <nav class="flow-jump" aria-label="Jump to a course map">
           <a class="flow-math" href="#math-flow">Mathematics <span class="ui-arrow arrow-down-right" aria-hidden="true"></span></a>
           <a class="flow-cs" href="#cs-flow">Computer Science <span class="ui-arrow arrow-down-right" aria-hidden="true"></span></a>
@@ -642,21 +653,6 @@
           </section>
         </details>
       </div>
-      <section class="section gpa-section">
-        <div class="section-heading">
-          <span class="section-number">GPA</span>
-          <h2>Estimated GPA</h2>
-        </div>
-        <div class="section-content">
-          <div class="gpa-layout">
-            <div class="gpa-feature">
-              <span class="project-kicker">UNOFFICIAL ESTIMATE</span
-              ><strong>3.64</strong
-              ><span>4.00 scale</span>
-            </div>
-          </div>
-        </div>
-      </section>
       <section class="contact">
         <h2>Education</h2>
         <a class="contact-link" href="about.html"
