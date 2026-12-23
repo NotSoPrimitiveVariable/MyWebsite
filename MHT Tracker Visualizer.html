@@ -66,8 +66,15 @@
   .legend .sw { width: 8px; height: 8px; border-radius: 50%; }
   .framecount { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); min-width: 70px; text-align: right; }
   .empty { color: var(--muted); font-size: 12px; padding: 8px 4px; }
-  .app { max-width: 1500px; margin: auto; padding: 20px; }
+  .app { max-width: 1500px; margin: auto; padding: 20px; height:100vh; min-height:560px; }
   header { padding: 8px 4px 14px; border-bottom: 2px solid var(--accent); }
+  .tracker-header{display:block;flex:0 0 auto;position:relative;z-index:2;background:var(--bg);padding:10px 4px 16px}
+  .tracker-brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .tracker-brand>a:first-child{font:800 20px Manrope,sans-serif;letter-spacing:-2px;color:var(--text)}.tracker-brand>a:first-child span{color:var(--pink)}
+  .tracker-brand h1{margin:0;font:700 20px Manrope,sans-serif;color:var(--text)}
+  .tracker-resume{margin-left:auto;border:1px solid var(--accent);padding:5px 10px;color:var(--text);font-size:11px}
+  .tracker-header .sub{max-width:850px}
+  .main{flex:1;min-height:0;height:auto}
   header h1 { font: 700 19px Manrope, sans-serif; letter-spacing: -.03em; }
   .sub { max-width: 680px; line-height: 1.55; margin-top: 5px; }
   .canvas-wrap,.card { border-radius: 2px; border-color: var(--accent); box-shadow: 5px 5px 0 color-mix(in srgb,var(--accent) 18%,transparent); }
@@ -79,7 +86,7 @@
   button:hover { color: var(--pink); }
   .trace-select { display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted); }
   .trace-select select { background:var(--panel2);color:var(--text);padding:6px 8px; }
-  @media(max-width:650px){.app{padding:12px}.main{display:flex}.canvas-wrap{min-width:0;width:100%;min-height:420px}.side{min-width:0;width:100%;height:auto}.legend{gap:7px}}
+  @media(max-width:650px){.app{padding:12px;height:auto;min-height:100vh}.main{display:flex;height:auto;min-height:0}.canvas-wrap{min-width:0;width:100%;min-height:420px}.side{min-width:0;width:100%;height:auto}.legend{gap:7px}}
 </style>
 
 <style>
@@ -103,12 +110,15 @@
   .side .card:nth-child(2) h2{color:var(--accent)}
 </style>
 
+<style>
+  .app{height:auto;min-height:100vh}.tracker-header{position:sticky;top:0;flex:none;display:block!important;visibility:visible!important;opacity:1!important;background:var(--bg);padding:12px 8px 18px;margin:0 0 6px}.tracker-heading{display:block}.tracker-brand{min-height:34px}.tracker-header h1{display:block!important;visibility:visible!important;color:var(--text)!important}.tracker-header .legend{margin-top:8px}.main{height:calc(100vh - 170px);min-height:500px;flex:none}@media(max-width:650px){.app{height:auto;min-height:100vh}.tracker-header{position:relative}.main{height:auto;min-height:0;flex:auto}}
+</style>
 </head>
 <body>
 <div class="app">
-  <header>
-    <div>
-      <h1>MHT Tracker Visualizer</h1>
+  <header class="tracker-header">
+    <div class="tracker-heading">
+      <div class="tracker-brand"><a href="index.html">AR<span>.</span></a><h1>MHT Tracker Visualizer</h1><a class="tracker-resume" href="resume.html">Resume ↗</a></div>
       <div class="sub" id="scenario-label">A basic multiple hypothesis tracking (MHT) demo following two synthetic tracks with different motion patterns: one curves, the other moves diagonally. Choose a trace to explore detections, track families, and score history.</div>
     </div>
     <div class="legend">
