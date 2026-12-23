@@ -1524,8 +1524,16 @@ footer a {
   color: #fff;
 }
 .grade-b {
-  background: #b7791f;
-  color: #fff;
+  background: #3f57a5;
+  color: #f3f5ff;
+}
+.grade-c {
+  background: #8a520d;
+  color: #fff4de;
+}
+.grade-f {
+  background: #a42c46;
+  color: #fff0f4;
 }
 .status-key {
   width: 10px;

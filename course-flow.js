@@ -33,30 +33,55 @@ for (const board of document.querySelectorAll(".flow-board")) {
           from: bounds[id],
           to: bounds[target],
           kind,
+          route: card.dataset.via?.split(" ").find((entry) =>
+            entry.startsWith(target + ":"),
+          )?.split(":")[1] || (kind === "around" ? "right" : undefined),
           sameRow: cards[target].style.getPropertyValue("--row") ===
             card.style.getPropertyValue("--row"),
         })),
       ),
     );
 
-    for (const { from, to, kind, sameRow } of edges) {
+    for (const { from, to, kind, route, sameRow } of edges) {
       const path = new Path2D();
       const headLength = arrowWidth * 1.25;
       let tipX;
       let tipY;
       let angle;
 
-      if (kind === "around") {
-        // The outside rail takes alternate paths past intervening cards.
-        tipX = to.right + 2;
-        tipY = to.y;
-        angle = Math.PI;
-        const rail = width - arrowWidth / 2 - 3;
-        const turn = Math.min(30, (rail - from.right) / 2);
-        path.moveTo(from.right - 2, from.y);
-        path.quadraticCurveTo(rail, from.y, rail, from.y + turn);
+      if (route) {
+        // Route long connectors through a clear gap between or beside cards.
+        const outerRight = route === "right";
+        const entersFromLeft = !outerRight;
+        const rails = {
+          left: arrowWidth / 2 + 3,
+          right: width - arrowWidth / 2 - 3,
+          "center-left": width / 2 - arrowWidth * 0.55,
+          "center-right": width / 2 + arrowWidth * 0.55,
+        };
+        const rail = rails[route];
+        tipX = outerRight ? to.right + 2 : to.left - 2;
+        tipY = to.y - arrowWidth * 0.65;
+        angle = entersFromLeft ? 0 : Math.PI;
+
+        let railStart;
+        if (rail > from.left && rail < from.right) {
+          path.moveTo(rail, from.bottom - 2);
+          railStart = from.bottom;
+        } else {
+          const exitsRight = rail > from.right;
+          const startX = exitsRight ? from.right - 2 : from.left + 2;
+          const turn = Math.min(30, Math.abs(rail - startX) / 2);
+          const startY = from.y + arrowWidth * 0.65;
+          path.moveTo(startX, startY);
+          railStart = startY + turn;
+          path.quadraticCurveTo(rail, startY, rail, railStart);
+        }
+
+        const turn = Math.min(30, Math.abs(rail - tipX) / 2, (tipY - railStart) / 2);
+        const endX = tipX + (entersFromLeft ? -1 : 1) * (headLength - 3);
         path.lineTo(rail, tipY - turn);
-        path.quadraticCurveTo(rail, tipY, tipX + headLength - 3, tipY);
+        path.quadraticCurveTo(rail, tipY, endX, tipY);
       } else if (sameRow) {
         tipX = to.left - 2;
         tipY = to.y;
@@ -66,7 +91,7 @@ for (const board of document.querySelectorAll(".flow-board")) {
         path.bezierCurveTo(middle, from.y, middle, tipY, tipX - headLength + 3, tipY);
       } else {
         const incoming = edges.filter((edge) =>
-          edge.to === to && !edge.sameRow && edge.kind !== "around",
+          edge.to === to && !edge.sameRow && !edge.route,
         );
         const offset = incoming.length > 1 ? Math.sign(from.x - to.x) * 18 : 0;
         tipX = to.x + offset;

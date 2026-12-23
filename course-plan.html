@@ -22,7 +22,7 @@
         ><a href="MHT%20Tracker%20Visualizer.html">Tracker demo</a
         ><a href="about.html">About</a
         ><a href="course-plan.html" aria-current="page">Course flow</a
-        ><a href="resume.html">Resume</a>
+        ><a href="resume.html">Résumé</a>
       </nav>
       <button
         class="theme-toggle"
@@ -51,6 +51,8 @@
         <div class="course-legend">
           <span><i class="grade-key grade-a">A</i> A-range grade</span
           ><span><i class="grade-key grade-b">B</i> B-range grade</span
+          ><span><i class="grade-key grade-c">C</i> C-range grade</span
+          ><span><i class="grade-key grade-f">F</i> Failed</span
           ><span><i class="status-key taken-key"></i> Taken</span
           ><span><i class="status-key planned-key"></i> Planned</span
           ><span
@@ -79,7 +81,7 @@
           <div class="flow-board">
             <canvas class="flow-connections" aria-hidden="true"></canvas>
             <article
-              class="course-node transfer node-center"
+              class="course-node transfer node-left"
               id="calc-1"
               style="--row: 1"
               data-next="calc-2"
@@ -93,24 +95,11 @@
               <span class="node-grade grade-transfer">T · 4 cr</span>
             </article>
             <article
-              class="course-node transfer node-left"
-              id="calc-2"
-              style="--row: 2"
-              data-next="calc-3"
-            >
-              <div class="node-meta">
-                <span class="node-term">Pre-high school</span>
-                <span class="node-status">EXAM CREDIT</span>
-              </div>
-              <h3>Calculus II</h3>
-              <span class="node-code">MATH-M 212</span>
-              <span class="node-grade grade-transfer">T · 4 cr</span>
-            </article>
-            <article
               class="course-node transfer node-right"
               id="math-credit"
-              style="--row: 2"
+              style="--row: 1"
               data-related="linear-algebra"
+              data-via="linear-algebra:right"
             >
               <div class="node-meta">
                 <span class="node-term">Pre-high school</span>
@@ -121,10 +110,26 @@
               <span class="node-grade grade-transfer">T · 3 cr</span>
             </article>
             <article
+              class="course-node transfer node-center"
+              id="calc-2"
+              style="--row: 2"
+              data-next="calc-3 linear-algebra diff-1"
+              data-via="diff-1:center-right"
+            >
+              <div class="node-meta">
+                <span class="node-term">Pre-high school</span>
+                <span class="node-status">EXAM CREDIT</span>
+              </div>
+              <h3>Calculus II</h3>
+              <span class="node-code">MATH-M 212</span>
+              <span class="node-grade grade-transfer">T · 4 cr</span>
+            </article>
+            <article
               class="course-node taken grade-b-node node-left"
               id="calc-3"
               style="--row: 3"
-              data-next="calc-4 diff-1"
+              data-next="calc-4 analysis-1-fall"
+              data-via="analysis-1-fall:left"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2025</span>
@@ -138,7 +143,8 @@
               class="course-node taken grade-b-node node-right"
               id="linear-algebra"
               style="--row: 3"
-              data-related="diff-1"
+              data-next="probability-1"
+              data-via="probability-1:right"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2025</span>
@@ -152,7 +158,8 @@
               class="course-node planned node-left"
               id="calc-4"
               style="--row: 4"
-              data-related="probability-1"
+              data-next="probability-1"
+              data-via="probability-1:center-left"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2026</span>
@@ -169,7 +176,6 @@
               id="diff-1"
               style="--row: 4"
               data-next="diff-2"
-              data-around="diff-2-alternate"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2026</span>
@@ -181,18 +187,18 @@
             </article>
             <article
               class="course-node planned node-left"
-              id="probability-1"
+              id="analysis-1-fall"
               style="--row: 5"
-              data-next="probability-2"
+              data-next="analysis-2"
             >
               <div class="node-meta">
-                <span class="node-term">Fall 2027</span>
+                <span class="node-term">Fall 2028</span>
                 <span class="node-status">PLANNED</span>
               </div>
-              <h3>Introduction to Probability I</h3>
-              <span class="node-code">MATH-M 463</span>
+              <h3>Real Analysis I</h3>
+              <span class="node-code">MATH-M 413</span>
               <span class="node-grade grade-pending"
-                >Grade pending · 4 cr</span
+                >Grade pending · 3 cr</span
               >
             </article>
             <article
@@ -212,9 +218,39 @@
             </article>
             <article
               class="course-node planned node-left"
-              id="probability-2"
+              id="analysis-2"
               style="--row: 6"
-              data-related="analysis-1"
+            >
+              <div class="node-meta">
+                <span class="node-term">Spring 2029</span>
+                <span class="node-status">PLANNED</span>
+              </div>
+              <h3>Real Analysis II</h3>
+              <span class="node-code">MATH-M 414</span>
+              <span class="node-grade grade-pending"
+                >Grade pending · 3 cr</span
+              >
+            </article>
+            <article
+              class="course-node planned node-right"
+              id="probability-1"
+              style="--row: 6"
+              data-next="probability-2"
+            >
+              <div class="node-meta">
+                <span class="node-term">Fall 2027</span>
+                <span class="node-status">PLANNED</span>
+              </div>
+              <h3>Introduction to Probability I</h3>
+              <span class="node-code">MATH-M 463</span>
+              <span class="node-grade grade-pending"
+                >Grade pending · 4 cr</span
+              >
+            </article>
+            <article
+              class="course-node planned node-right"
+              id="probability-2"
+              style="--row: 7"
             >
               <div class="node-meta">
                 <span class="node-term">Spring 2028</span>
@@ -222,68 +258,6 @@
               </div>
               <h3>Introduction to Probability Theory II</h3>
               <span class="node-code">MATH-M 464</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
-            </article>
-            <article
-              class="course-node conditional node-right"
-              id="diff-2-alternate"
-              style="--row: 6"
-            >
-              <div class="node-meta">
-                <span class="node-term">Spring 2029</span>
-                <span class="node-status">CONDITIONAL</span>
-              </div>
-              <h3>Differential Equations II</h3>
-              <span class="node-code">MATH-M 344</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
-            </article>
-            <article
-              class="course-node planned node-left"
-              id="analysis-1-fall"
-              style="--row: 7"
-              data-next="analysis-2"
-            >
-              <div class="node-meta">
-                <span class="node-term">Fall 2028</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Introduction to Analysis 1</h3>
-              <span class="node-code">MATH-M 413</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
-            </article>
-            <article
-              class="course-node planned node-right"
-              id="analysis-1"
-              style="--row: 7"
-              data-next="analysis-2"
-            >
-              <div class="node-meta">
-                <span class="node-term">Spring 2028</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Introduction to Analysis 1</h3>
-              <span class="node-code">MATH-M 413</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
-            </article>
-            <article
-              class="course-node planned node-center"
-              id="analysis-2"
-              style="--row: 8"
-            >
-              <div class="node-meta">
-                <span class="node-term">Spring 2029</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Introduction to Analysis 2</h3>
-              <span class="node-code">MATH-M 414</span>
               <span class="node-grade grade-pending"
                 >Grade pending · 3 cr</span
               >
@@ -367,16 +341,16 @@
               >
             </article>
             <article
-              class="course-node unclear node-right"
+              class="course-node planned node-right"
               id="cs-343"
               style="--row: 3"
               data-related="image-processing machine-learning"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2027</span>
-                <span class="node-status">PLACEHOLDER</span>
+                <span class="node-status">PLANNED</span>
               </div>
-              <h3>Course title to confirm</h3>
+              <h3>Data Structures</h3>
               <span class="node-code">CSCI-C 343</span>
               <span class="node-grade grade-pending">Credits not listed</span>
             </article>
@@ -515,7 +489,7 @@
               </div>
               <h3>English Composition by Exam</h3>
               <span class="node-code">ENG-W 131EX</span>
-              <span class="node-grade grade-transfer">T · 0 cr*</span>
+              <span class="node-grade grade-transfer">T · 0 cr</span>
             </article>
             <article
               class="course-node transfer node-right"
@@ -558,7 +532,7 @@
               </div>
               <h3>Introduction to Informatics</h3>
               <span class="node-code">INFO-I 101</span>
-              <span class="node-grade grade-a">A · 4 cr*</span>
+              <span class="node-grade grade-a">A · 4 cr</span>
             </article>
             <article
               class="course-node planned node-center"
@@ -752,18 +726,8 @@
               <div class="grade-row">
                 <span>B</span><strong>4 credits</strong><span>3.00 points</span>
               </div>
-              <p class="stats-note">
-                Includes the A in INFO-I 101 you reported. Transfer exam credits
-                (T) and planned courses are excluded. A+ treated as 4.00. Verify
-                the official GPA against your IU transcript.
-              </p>
             </div>
           </div>
-          <p class="stats-note">
-            *The plan lists two English Composition by Exam entries with no
-            credits shown. Informatics has an A based on your correction to the
-            report.
-          </p>
         </div>
       </section>
       <section class="contact">
