@@ -146,18 +146,49 @@ footer > a {
   }
 }
 
-#robotics .ftc-awards,
-#robotics .ftc-accomplishments {
+#robotics .ftc-awards {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 28px;
+}
+#robotics .robotics-more {
+  grid-column: -2 / -1;
   margin-top: 28px;
 }
 #robotics .ftc-awards h3,
 #robotics .ftc-accomplishments h3 {
   margin-bottom: 12px;
 }
+#robotics .ftc-award-tier {
+  margin-top: 22px;
+}
+#robotics .ftc-award-tier-gold {
+  --ftc-medal: linear-gradient(135deg, #946308, #ffe397 38%, #c18a20 90%);
+}
+#robotics .ftc-award-tier-silver {
+  --ftc-medal: linear-gradient(135deg, #697488, #edf3fb 38%, #8e9aaa 90%);
+}
+#robotics .ftc-award-tier-bronze {
+  --ftc-medal: linear-gradient(135deg, #603019, #e5a875 38%, #93512f 90%);
+}
+#robotics .ftc-award-tier h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  font-size: 14px;
+}
+#robotics .ftc-award-tier h4::before {
+  width: 18px;
+  height: 6px;
+  flex: none;
+  background: var(--ftc-medal);
+  content: "";
+}
 #robotics .ftc-award-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 22px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -167,20 +198,46 @@ footer > a {
   isolation: isolate;
   min-width: 0;
 }
-#robotics .ftc-award-list li::before {
+#robotics .ftc-award-list li::before,
+#robotics .ftc-award-list li::after {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #ff7a20;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px));
   content: "";
+}
+#robotics .ftc-award-list li::before {
+  background: var(--ftc-medal);
+}
+#robotics .ftc-award-list li::after {
+  inset: 4px;
+  background: #ff7a20;
+}
+@media (min-width: 540px) {
+  #robotics .ftc-award-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #robotics .ftc-award-tier-gold li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 900px) {
+  #robotics .ftc-award-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #robotics .ftc-award-tier-gold li:last-child {
+    grid-column: auto;
+  }
+  #robotics .ftc-award-tier-bronze .ftc-award-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 #robotics .ftc-award-list a {
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-height: 100%;
-  padding: 14px 14px 29px;
+  padding: 18px 18px 32px;
   color: #151e2d;
   line-height: 1.3;
   overflow-wrap: anywhere;
