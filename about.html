@@ -3,12 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="About Adrian Ross, computer science and mathematics student at Indiana University Bloomington."
-    />
-    <title>About — Adrian Ross</title>
+    <title>About &amp; Education | Adrian Ross</title>
+    <meta name="description" content="Meet Adrian Ross, a software engineer pursuing separate Computer Science and Mathematics BS II degrees at Indiana University Bloomington, expected in 2029." />
+    <meta name="theme-color" content="#080b16" />
+    <link rel="canonical" href="https://notsoprimitivevariable.github.io/MyWebsite/about.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adrian Ross" />
+    <meta property="og:title" content="About &amp; Education | Adrian Ross" />
+    <meta property="og:description" content="Meet Adrian Ross, a software engineer pursuing separate Computer Science and Mathematics BS II degrees at Indiana University Bloomington, expected in 2029." />
+    <meta property="og:url" content="https://notsoprimitivevariable.github.io/MyWebsite/about.html" />
+    <meta property="og:image" content="https://notsoprimitivevariable.github.io/MyWebsite/Photo%20Album/ProffesionalSeniorPhoto.jpg" />
+    <meta property="og:image:alt" content="Portrait of Adrian Ross" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -17,10 +25,8 @@
       <a class="wordmark" href="index.html">AR<span>.</span></a>
       <nav aria-label="Main navigation">
         <a href="experience.html">Work</a
-        ><a href="ice-robotics.html">ICE Robotics</a
         ><a href="MHT%20Tracker%20Visualizer.html">Tracker demo</a
         ><a href="about.html" aria-current="page">About</a
-        ><a href="course-plan.html">Course flow</a
         ><a href="resume.html">Résumé</a>
       </nav>
       <button
@@ -35,24 +41,24 @@
     </header>
     <main id="main">
       <section class="hero subpage-hero">
-        <p class="eyebrow">ABOUT · EDUCATION · TOOLKIT</p>
-        <h1>Theory meets<br />implementation<span class="accent">.</span></h1>
+        <p class="eyebrow">ABOUT · EDUCATION</p>
+        <h1>About me<span class="accent">.</span></h1>
         <p class="hero-copy">
-          I am pursuing bachelor's degrees in Computer Science and Mathematics
-          at Indiana University Bloomington, with an emphasis on applied
-          engineering and mathematical problem solving.
+          I pursue two Bachelor of Science degrees at Indiana University
+          Bloomington, one in Computer Science and one in Mathematics (BS II).
+          I expect to graduate in 2029.
         </p>
       </section>
       <section class="section">
         <div class="section-heading">
           <span class="section-number">01</span>
-          <h2>About Adrian</h2>
+          <h2>Engineering interests</h2>
         </div>
         <div class="section-content about-layout">
           <figure class="portrait-frame about-portrait">
             <img
               src="Photo%20Album/ProffesionalSeniorPhoto.jpg"
-              alt="Adrian Ross, professional senior portrait"
+              alt="Adrian Ross, professional portrait"
               loading="lazy"
             />
             <figcaption>ADRIAN ROSS · BLOOMINGTON, IN</figcaption>
@@ -63,20 +69,15 @@
               an approach, and making it work in practice.
             </p>
             <p>
-              At Scientia LLC, I work on software for computer vision and
-              multi-sensor tracking. Before that, I led software and controls
-              for competitive FTC/FRC robotics teams, developing autonomous
-              behaviors, control systems, and computer-vision pipelines.
-            </p>
-            <p>
-              I am interested in engineering opportunities involving complex
-              data, autonomous systems, computer vision, applied AI, and
-              difficult real-world problems.
+              At Scientia LLC, I implement, test, and integrate software in an
+              existing production codebase. As a software and controls lead
+              in FTC/FRC robotics, I worked on autonomous behavior, feedback
+              control, and computer vision.
             </p>
           </div>
         </div>
       </section>
-      <section class="section">
+      <section class="section" id="education">
         <div class="section-heading">
           <span class="section-number">02</span>
           <h2>Education</h2>
@@ -86,14 +87,20 @@
             <span class="project-kicker">EXPECTED GRADUATION · 2029</span>
             <h3>Indiana University Bloomington</h3>
             <p>Bachelor of Science, Computer Science</p>
+            <p>Bachelor of Science, Mathematics (BS II, applied mathematics)</p>
+            <ul class="course-highlights">
+              <li><a href="https://bulletin.college.indiana.edu/programs/4268/MATHBS2">Introduction to Computer Science (Honors), CSCI-H 211</a></li>
+              <li><a href="https://academics.iu.edu/courses/bloomington/math-m-343-intro-to-differential-equations-with-applications-i.html">Introduction to Differential Equations with Applications I, MATH-M 343</a></li>
+              <li>Linear Algebra, MATH-M 303</li>
+              <li>Multivariable Calculus, MATH-M 311</li>
+            </ul>
             <p>
-              Bachelor of Science, Mathematics — BS II / Applied Mathematics
+              Differential equations help model how a system changes over time.
+              I applied that kind of reasoning when building and testing feedback
+              control for competition robots.
             </p>
-            <p class="muted">
-              Coursework: Honors C211 (Introduction to Computer Science),
-              Multivariable Calculus (M311), Linear Algebra (M303), Differential
-              Equations (M343)
-            </p>
+            <a class="text-link" href="course-plan.html">Explore the course map
+              <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a>
           </article>
         </div>
       </section>
@@ -111,10 +118,7 @@
             <div>
               <h3>Methods &amp; systems</h3>
               <p>
-                Computer vision · Radar tracking · Sensor fusion · Kalman
-                filtering · Mahalanobis distance · Hungarian algorithm ·
-                Robotics · Closed-loop control · Autonomous systems · Neural
-                networks
+                Computer vision · Sensor fusion · Closed-loop control · Autonomous systems
               </p>
             </div>
             <div>

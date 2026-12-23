@@ -3,12 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="A branching map of Adrian Ross's IU courses in mathematics, computer science, and general education."
-    />
-    <title>Course Flow — Adrian Ross</title>
+    <title>Mathematics &amp; Computer Science Course Map | Adrian Ross</title>
+    <meta name="description" content="Explore Adrian Ross’s interactive Indiana University Bloomington course map covering mathematics and computer science, with a separate general education view." />
+    <meta name="theme-color" content="#080b16" />
+    <link rel="canonical" href="https://notsoprimitivevariable.github.io/MyWebsite/course-plan.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adrian Ross" />
+    <meta property="og:title" content="Mathematics &amp; Computer Science Course Map | Adrian Ross" />
+    <meta property="og:description" content="Explore Adrian Ross’s interactive Indiana University Bloomington course map covering mathematics and computer science, with a separate general education view." />
+    <meta property="og:url" content="https://notsoprimitivevariable.github.io/MyWebsite/course-plan.html" />
+    <meta property="og:image" content="https://notsoprimitivevariable.github.io/MyWebsite/Photo%20Album/ProffesionalSeniorPhoto.jpg" />
+    <meta property="og:image:alt" content="Portrait of Adrian Ross" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
     <script src="script.js" defer></script>
     <script src="course-flow.js" defer></script>
   </head>
@@ -18,10 +26,8 @@
       <a class="wordmark" href="index.html">AR<span>.</span></a>
       <nav aria-label="Main navigation">
         <a href="experience.html">Work</a
-        ><a href="ice-robotics.html">ICE Robotics</a
         ><a href="MHT%20Tracker%20Visualizer.html">Tracker demo</a
         ><a href="about.html">About</a
-        ><a href="course-plan.html" aria-current="page">Course flow</a
         ><a href="resume.html">Résumé</a>
       </nav>
       <button
@@ -36,24 +42,19 @@
     </header>
     <main id="main">
       <section class="hero course-hero">
-        <p class="eyebrow">INDIANA UNIVERSITY BLOOMINGTON · COURSE FLOW</p>
-        <h1>Three paths<br />through IU<span class="accent">.</span></h1>
+        <p class="eyebrow"><a href="about.html#education">ABOUT / EDUCATION</a></p>
+        <h1>Course map<span class="accent">.</span></h1>
         <p class="hero-copy">
-          Follow the courses behind my Computer Science and Mathematics degrees,
-          from exam credit to upper-level work. Each card shows when it fits
-          into the plan.
+          Explore how the courses in my Computer Science and Mathematics (BS II)
+          degrees connect at Indiana University Bloomington. Future terms
+          describe my plan and can change.
         </p>
         <nav class="flow-jump" aria-label="Jump to a course map">
           <a class="flow-math" href="#math-flow">Mathematics <span class="ui-arrow arrow-down-right" aria-hidden="true"></span></a>
           <a class="flow-cs" href="#cs-flow">Computer Science <span class="ui-arrow arrow-down-right" aria-hidden="true"></span></a>
-          <a class="flow-gened" href="#gened-flow">General Education &amp; Other <span class="ui-arrow arrow-down-right" aria-hidden="true"></span></a>
         </nav>
         <div class="course-legend">
-          <span><i class="grade-key grade-a">A</i> A-range grade</span
-          ><span><i class="grade-key grade-b">B</i> B-range grade</span
-          ><span><i class="grade-key grade-c">C</i> C-range grade</span
-          ><span><i class="grade-key grade-f">F</i> Failed</span
-          ><span><i class="status-key taken-key"></i> Taken</span
+          <span><i class="status-key taken-key"></i> Completed</span
           ><span><i class="status-key planned-key"></i> Planned</span
           ><span
             ><i class="status-key transfer-key"></i> Exam / transfer
@@ -75,10 +76,10 @@
             <span class="flow-symbol" aria-hidden="true">∫</span>
             <div>
               <h2 id="math-flow-title">Mathematics</h2>
-              <p>Calculus opens paths into differential equations, probability, and analysis.</p>
+              <p id="math-flow-summary">Calculus II leads to Calculus III, Linear Algebra, and Differential Equations I. Calculus III branches to Calculus IV and Real Analysis. Linear Algebra and Calculus IV feed into Probability.</p>
             </div>
           </div>
-          <div class="flow-board">
+          <div class="flow-board" tabindex="0" role="region" aria-label="Mathematics course progression" aria-describedby="math-flow-summary">
             <canvas class="flow-connections" aria-hidden="true"></canvas>
             <article
               class="course-node transfer node-center"
@@ -92,7 +93,7 @@
               </div>
               <h3>Calculus I</h3>
               <span class="node-code">MATH-M 211</span>
-              <span class="node-grade grade-transfer">T · 4 cr</span>
+              <span class="course-credits">4 cr</span>
             </article>
             <article
               class="course-node transfer node-center"
@@ -106,24 +107,24 @@
               </div>
               <h3>Calculus II</h3>
               <span class="node-code">MATH-M 212</span>
-              <span class="node-grade grade-transfer">T · 4 cr</span>
+              <span class="course-credits">4 cr</span>
             </article>
             <article
-              class="course-node taken grade-b-node node-left"
+              class="course-node taken node-left"
               id="diff-1"
               style="--row: 3"
               data-next="diff-2"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2026</span>
-                <span class="node-status">TAKEN</span>
+                <span class="node-status">COMPLETED</span>
               </div>
-              <h3>Differential Equations I</h3>
+              <h3>Intro to Differential Equations with Applications I</h3>
               <span class="node-code">MATH-M 343</span>
-              <span class="node-grade grade-b">B+ · 3 cr</span>
+              <span class="course-credits">3 cr</span>
             </article>
             <article
-              class="course-node taken grade-b-node node-center"
+              class="course-node taken node-center"
               id="calc-3"
               style="--row: 3"
               data-next="calc-4 analysis-1-fall"
@@ -131,25 +132,25 @@
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2025</span>
-                <span class="node-status">TAKEN</span>
+                <span class="node-status">COMPLETED</span>
               </div>
               <h3>Calculus 3</h3>
               <span class="node-code">MATH-M 311</span>
-              <span class="node-grade grade-b">B · 4 cr</span>
+              <span class="course-credits">4 cr</span>
             </article>
             <article
-              class="course-node taken grade-b-node node-right"
+              class="course-node taken node-right"
               id="linear-algebra"
               style="--row: 3"
               data-next="probability-1"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2025</span>
-                <span class="node-status">TAKEN</span>
+                <span class="node-status">COMPLETED</span>
               </div>
               <h3>Linear Algebra</h3>
               <span class="node-code">MATH-M 303</span>
-              <span class="node-grade grade-b">B+ · 3 cr</span>
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-left"
@@ -157,14 +158,12 @@
               style="--row: 4"
             >
               <div class="node-meta">
-                <span class="node-term">Fall 2026</span>
+                <span class="node-term">Term to confirm</span>
                 <span class="node-status">PLANNED</span>
               </div>
               <h3>Differential Equations II</h3>
               <span class="node-code">MATH-M 344</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-center"
@@ -173,14 +172,12 @@
               data-next="probability-1"
             >
               <div class="node-meta">
-                <span class="node-term">Fall 2026</span>
+                <span class="node-term">Term to confirm</span>
                 <span class="node-status">PLANNED</span>
               </div>
               <h3>Calculus 4</h3>
               <span class="node-code">MATH-M 312</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-center"
@@ -194,9 +191,7 @@
               </div>
               <h3>Real Analysis I</h3>
               <span class="node-code">MATH-M 413</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-right"
@@ -210,9 +205,7 @@
               </div>
               <h3>Introduction to Probability I</h3>
               <span class="node-code">MATH-M 463</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 4 cr</span
-              >
+              <span class="course-credits">4 cr</span>
             </article>
             <article
               class="course-node planned node-center"
@@ -225,9 +218,7 @@
               </div>
               <h3>Real Analysis II</h3>
               <span class="node-code">MATH-M 414</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-right"
@@ -240,9 +231,7 @@
               </div>
               <h3>Introduction to Probability Theory II</h3>
               <span class="node-code">MATH-M 464</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
           </div>
         </section>
@@ -255,24 +244,24 @@
             <span class="flow-symbol" aria-hidden="true">&lt;/&gt;</span>
             <div>
               <h2 id="cs-flow-title">Computer Science</h2>
-              <p>Programming and discrete math branch into algorithms, data, and computer vision.</p>
+              <p id="cs-flow-summary">Honors Introduction to Computer Science leads to discrete structures and software systems. The later courses cover data structures, algorithms, machine learning, and computer vision.</p>
             </div>
           </div>
-          <div class="flow-board">
+          <div class="flow-board" tabindex="0" role="region" aria-label="Computer Science course progression" aria-describedby="cs-flow-summary">
             <canvas class="flow-connections" aria-hidden="true"></canvas>
             <article
-              class="course-node taken grade-a-node node-center"
+              class="course-node taken node-center"
               id="intro-cs"
               style="--row: 1"
               data-next="discrete software"
             >
               <div class="node-meta">
                 <span class="node-term">Fall 2026</span>
-                <span class="node-status">TAKEN</span>
+                <span class="node-status">COMPLETED</span>
               </div>
-              <h3>Introduction to Computer Science — Honors</h3>
+              <h3>Introduction to Computer Science (Honors)</h3>
               <span class="node-code">CSCI-H 211</span>
-              <span class="node-grade grade-a">A · 4 cr</span>
+              <span class="course-credits">4 cr</span>
             </article>
             <article
               class="course-node planned node-left"
@@ -281,14 +270,12 @@
               data-related="data"
             >
               <div class="node-meta">
-                <span class="node-term">Fall 2026</span>
+                <span class="node-term">Term to confirm</span>
                 <span class="node-status">PLANNED</span>
               </div>
               <h3>Discrete Structures for Computer Science</h3>
               <span class="node-code">CSCI-C 241</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-right"
@@ -297,14 +284,12 @@
               data-next="cs-343"
             >
               <div class="node-meta">
-                <span class="node-term">Fall 2026</span>
+                <span class="node-term">Term to confirm</span>
                 <span class="node-status">PLANNED</span>
               </div>
               <h3>Introduction to Software Systems</h3>
               <span class="node-code">CSCI-C 212</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 4 cr</span
-              >
+              <span class="course-credits">4 cr</span>
             </article>
             <article
               class="course-node planned node-left"
@@ -318,9 +303,7 @@
               </div>
               <h3>Introduction to Data Analysis and Mining</h3>
               <span class="node-code">CSCI-B 365</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-right"
@@ -334,7 +317,6 @@
               </div>
               <h3>Data Structures</h3>
               <span class="node-code">CSCI-C 343</span>
-              <span class="node-grade grade-pending">Credits not listed</span>
             </article>
             <article
               class="course-node planned node-left"
@@ -348,9 +330,7 @@
               </div>
               <h3>Principles of Machine Learning</h3>
               <span class="node-code">CSCI-B 455</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-right"
@@ -364,9 +344,7 @@
               </div>
               <h3>Image Processing</h3>
               <span class="node-code">CSCI-B 456</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-left"
@@ -380,9 +358,6 @@
               </div>
               <h3>Introduction to Algorithm Design and Analysis</h3>
               <span class="node-code">CSCI-B 403</span>
-              <span class="node-grade grade-pending"
-                >Credit count to confirm</span
-              >
             </article>
             <article
               class="course-node planned node-right"
@@ -396,9 +371,7 @@
               </div>
               <h3>Introduction to Computer Vision</h3>
               <span class="node-code">CSCI-B 457</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
-              >
+              <span class="course-credits">3 cr</span>
             </article>
             <article
               class="course-node planned node-center"
@@ -411,313 +384,279 @@
               </div>
               <h3>Career Development for CSCI Majors</h3>
               <span class="node-code">CSCI-Y 395</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 1 cr</span
-              >
+              <span class="course-credits">1 cr</span>
             </article>
           </div>
         </section>
-        <section
-          class="flow-map flow-gened"
-          id="gened-flow"
-          aria-labelledby="gened-flow-title"
-        >
-          <div class="flow-map-heading">
-            <span class="flow-symbol flow-star" aria-hidden="true"></span>
-            <div>
-              <h2 id="gened-flow-title">General Education &amp; Other</h2>
-              <p>Writing, culture, language, and technology connect across the plan.</p>
+        <details class="general-education">
+          <summary>General education and other coursework</summary>
+          <section
+            class="flow-map flow-gened"
+            id="gened-flow"
+            aria-labelledby="gened-flow-title"
+          >
+            <div class="flow-map-heading">
+              <span class="flow-symbol flow-star" aria-hidden="true"></span>
+              <div>
+                <h2 id="gened-flow-title">General Education &amp; Other</h2>
+                <p id="gened-flow-summary">Writing, culture, language, and technology connect across the plan.</p>
+              </div>
             </div>
-          </div>
-          <div class="flow-board">
-            <canvas class="flow-connections" aria-hidden="true"></canvas>
-            <article
-              class="course-node transfer node-left"
-              id="pre-composition"
-              style="--row: 1"
-              data-next="composition"
-            >
-              <div class="node-meta">
-                <span class="node-term">Pre-college</span>
-                <span class="node-status">EXAM CREDIT</span>
-              </div>
-              <h3>Pre-Composition</h3>
-              <span class="node-code">ENG-X 101</span>
-              <span class="node-grade grade-transfer">T · 3 cr</span>
-            </article>
-            <article
-              class="course-node transfer node-right"
-              id="history"
-              style="--row: 1"
-              data-related="chemistry"
-            >
-              <div class="node-meta">
-                <span class="node-term">Pre-college</span>
-                <span class="node-status">EXAM CREDIT</span>
-              </div>
-              <h3>History Undistributed</h3>
-              <span class="node-code">HIST-UN 100</span>
-              <span class="node-grade grade-transfer">T · 3 cr</span>
-            </article>
-            <article
-              class="course-node transfer node-left"
-              id="composition"
-              style="--row: 2"
-              data-related="folklore"
-            >
-              <div class="node-meta">
-                <span class="node-term">Pre-college</span>
-                <span class="node-status">EXAM CREDIT</span>
-              </div>
-              <h3>English Composition by Exam</h3>
-              <span class="node-code">ENG-W 131EX</span>
-              <span class="node-grade grade-transfer">T · 0 cr</span>
-            </article>
-            <article
-              class="course-node transfer node-right"
-              id="chemistry"
-              style="--row: 2"
-              data-related="informatics"
-            >
-              <div class="node-meta">
-                <span class="node-term">Pre-college</span>
-                <span class="node-status">EXAM CREDIT</span>
-              </div>
-              <h3>Principles of Chemistry &amp; Biochemistry I</h3>
-              <span class="node-code">CHEM-C 117</span>
-              <span class="node-grade grade-transfer">T · 3 cr</span>
-            </article>
-            <article
-              class="course-node taken grade-a-node node-left"
-              id="folklore"
-              style="--row: 3"
-              data-related="diversity"
-            >
-              <div class="node-meta">
-                <span class="node-term">Fall 2026</span>
-                <span class="node-status">TAKEN</span>
-              </div>
-              <h3>Introduction to Folklore</h3>
-              <span class="node-code">FOLK-F 101</span>
-              <span class="node-grade grade-a">A+ · 3 cr</span>
-            </article>
-            <article
-              class="course-node taken grade-a-node node-right"
-              id="informatics"
-              style="--row: 3"
-              data-related="diversity"
-              data-around="leadership-1"
-            >
-              <div class="node-meta">
-                <span class="node-term">Fall 2026</span>
-                <span class="node-status">TAKEN</span>
-              </div>
-              <h3>Introduction to Informatics</h3>
-              <span class="node-code">INFO-I 101</span>
-              <span class="node-grade grade-a">A · 4 cr</span>
-            </article>
-            <article
-              class="course-node planned node-center"
-              id="diversity"
-              style="--row: 4"
-              data-related="social-27"
-            >
-              <div class="node-meta">
-                <span class="node-term">Summer 2027</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Diversity in the United States</h3>
-              <span class="node-code">CASE requirement</span>
-              <span class="node-grade grade-pending">Grade pending</span>
-            </article>
-            <article
-              class="course-node planned node-left"
-              id="social-27"
-              style="--row: 5"
-              data-related="asl-3"
-            >
-              <div class="node-meta">
-                <span class="node-term">Summer 2027</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Social &amp; Historical Studies</h3>
-              <span class="node-code">CASE requirement</span>
-              <span class="node-grade grade-pending">Grade pending</span>
-            </article>
-            <article
-              class="course-node taken grade-a-node node-right"
-              id="leadership-1"
-              style="--row: 5"
-              data-next="leadership-2"
-            >
-              <div class="node-meta">
-                <span class="node-term">Fall 2026</span>
-                <span class="node-status">TAKEN</span>
-              </div>
-              <h3>Technology Leadership &amp; Innovation I</h3>
-              <span class="node-code">LLLC-Y 101</span>
-              <span class="node-grade grade-a">A · 1.5 cr</span>
-            </article>
-            <article
-              class="course-node planned node-left"
-              id="asl-3"
-              style="--row: 6"
-              data-next="asl-4"
-            >
-              <div class="node-meta">
-                <span class="node-term">Fall 2027</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>American Sign Language Level Three</h3>
-              <span class="node-code">SLHS-A 200</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
+            <div class="flow-board" tabindex="0" role="region" aria-label="General Education course progression" aria-describedby="gened-flow-summary">
+              <canvas class="flow-connections" aria-hidden="true"></canvas>
+              <article
+                class="course-node transfer node-left"
+                id="pre-composition"
+                style="--row: 1"
+                data-next="composition"
               >
-            </article>
-            <article
-              class="course-node planned node-right"
-              id="leadership-2"
-              style="--row: 6"
-              data-related="career-design"
-            >
-              <div class="node-meta">
-                <span class="node-term">Summer 2027</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Technology Leadership &amp; Innovation II</h3>
-              <span class="node-code">LLLC-Y 102</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 1.5 cr</span
+                <div class="node-meta">
+                  <span class="node-term">Pre-college</span>
+                  <span class="node-status">EXAM CREDIT</span>
+                </div>
+                <h3>Pre-Composition</h3>
+                <span class="node-code">ENG-X 101</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node transfer node-right"
+                id="history"
+                style="--row: 1"
+                data-related="chemistry"
               >
-            </article>
-            <article
-              class="course-node planned node-left"
-              id="asl-4"
-              style="--row: 7"
-              data-next="asl-5"
-            >
-              <div class="node-meta">
-                <span class="node-term">Spring 2028</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>American Sign Language Level Four</h3>
-              <span class="node-code">SLHS-A 250</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
+                <div class="node-meta">
+                  <span class="node-term">Pre-college</span>
+                  <span class="node-status">EXAM CREDIT</span>
+                </div>
+                <h3>History Undistributed</h3>
+                <span class="node-code">HIST-UN 100</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node transfer node-left"
+                id="composition"
+                style="--row: 2"
+                data-related="folklore"
               >
-            </article>
-            <article
-              class="course-node planned node-right"
-              id="career-design"
-              style="--row: 7"
-              data-next="career-story"
-            >
-              <div class="node-meta">
-                <span class="node-term">Fall 2027</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Design Your Life and Career</h3>
-              <span class="node-code">ASCS-Q 295</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 2 cr</span
+                <div class="node-meta">
+                  <span class="node-term">Pre-college</span>
+                  <span class="node-status">EXAM CREDIT</span>
+                </div>
+                <h3>English Composition by Exam</h3>
+                <span class="node-code">ENG-W 131EX</span>
+              </article>
+              <article
+                class="course-node transfer node-right"
+                id="chemistry"
+                style="--row: 2"
+                data-related="informatics"
               >
-            </article>
-            <article
-              class="course-node planned node-left"
-              id="asl-5"
-              style="--row: 8"
-              data-related="arts"
-            >
-              <div class="node-meta">
-                <span class="node-term">Fall 2028</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>American Sign Language Level Five</h3>
-              <span class="node-code">SLHS-A 300</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
+                <div class="node-meta">
+                  <span class="node-term">Pre-college</span>
+                  <span class="node-status">EXAM CREDIT</span>
+                </div>
+                <h3>Principles of Chemistry &amp; Biochemistry I</h3>
+                <span class="node-code">CHEM-C 117</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node taken node-left"
+                id="folklore"
+                style="--row: 3"
+                data-related="diversity"
               >
-            </article>
-            <article
-              class="course-node planned node-right"
-              id="career-story"
-              style="--row: 8"
-            >
-              <div class="node-meta">
-                <span class="node-term">Spring 2029</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Design Your Career and Tell Your Story</h3>
-              <span class="node-code">ASCS-Q 300</span>
-              <span class="node-grade grade-pending"
-                >Grade pending · 3 cr</span
+                <div class="node-meta">
+                  <span class="node-term">Fall 2026</span>
+                  <span class="node-status">COMPLETED</span>
+                </div>
+                <h3>Introduction to Folklore</h3>
+                <span class="node-code">FOLK-F 101</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node taken node-right"
+                id="informatics"
+                style="--row: 3"
+                data-related="diversity"
+                data-around="leadership-1"
               >
-            </article>
-            <article
-              class="course-node planned node-left"
-              id="arts"
-              style="--row: 9"
-              data-related="social-28"
-            >
-              <div class="node-meta">
-                <span class="node-term">Summer 2028</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Arts and Humanities</h3>
-              <span class="node-code">CASE requirement</span>
-              <span class="node-grade grade-pending">Grade pending</span>
-            </article>
-            <article
-              class="course-node planned node-right"
-              id="social-28"
-              style="--row: 9"
-            >
-              <div class="node-meta">
-                <span class="node-term">Summer 2028</span>
-                <span class="node-status">PLANNED</span>
-              </div>
-              <h3>Social &amp; Historical Studies</h3>
-              <span class="node-code">CASE requirement</span>
-              <span class="node-grade grade-pending">Grade pending</span>
-            </article>
-          </div>
-        </section>
+                <div class="node-meta">
+                  <span class="node-term">Fall 2026</span>
+                  <span class="node-status">COMPLETED</span>
+                </div>
+                <h3>Introduction to Informatics</h3>
+                <span class="node-code">INFO-I 101</span>
+                <span class="course-credits">4 cr</span>
+              </article>
+              <article
+                class="course-node planned node-center"
+                id="diversity"
+                style="--row: 4"
+                data-related="social-27"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Summer 2027</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>Diversity in the United States</h3>
+                <span class="node-code">CASE requirement</span>
+              </article>
+              <article
+                class="course-node planned node-left"
+                id="social-27"
+                style="--row: 5"
+                data-related="asl-3"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Summer 2027</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>Social &amp; Historical Studies</h3>
+                <span class="node-code">CASE requirement</span>
+              </article>
+              <article
+                class="course-node taken node-right"
+                id="leadership-1"
+                style="--row: 5"
+                data-next="leadership-2"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Fall 2026</span>
+                  <span class="node-status">COMPLETED</span>
+                </div>
+                <h3>Technology Leadership &amp; Innovation I</h3>
+                <span class="node-code">LLLC-Y 101</span>
+                <span class="course-credits">1.5 cr</span>
+              </article>
+              <article
+                class="course-node planned node-left"
+                id="asl-3"
+                style="--row: 6"
+                data-next="asl-4"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Fall 2027</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>American Sign Language Level Three</h3>
+                <span class="node-code">SLHS-A 200</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node planned node-right"
+                id="leadership-2"
+                style="--row: 6"
+                data-related="career-design"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Summer 2027</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>Technology Leadership &amp; Innovation II</h3>
+                <span class="node-code">LLLC-Y 102</span>
+                <span class="course-credits">1.5 cr</span>
+              </article>
+              <article
+                class="course-node planned node-left"
+                id="asl-4"
+                style="--row: 7"
+                data-next="asl-5"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Spring 2028</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>American Sign Language Level Four</h3>
+                <span class="node-code">SLHS-A 250</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node planned node-right"
+                id="career-design"
+                style="--row: 7"
+                data-next="career-story"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Fall 2027</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>Design Your Life and Career</h3>
+                <span class="node-code">ASCS-Q 295</span>
+                <span class="course-credits">2 cr</span>
+              </article>
+              <article
+                class="course-node planned node-left"
+                id="asl-5"
+                style="--row: 8"
+                data-related="arts"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Fall 2028</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>American Sign Language Level Five</h3>
+                <span class="node-code">SLHS-A 300</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node planned node-right"
+                id="career-story"
+                style="--row: 8"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Spring 2029</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>Design Your Career and Tell Your Story</h3>
+                <span class="node-code">ASCS-Q 300</span>
+                <span class="course-credits">3 cr</span>
+              </article>
+              <article
+                class="course-node planned node-left"
+                id="arts"
+                style="--row: 9"
+                data-related="social-28"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Summer 2028</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>Arts and Humanities</h3>
+                <span class="node-code">CASE requirement</span>
+              </article>
+              <article
+                class="course-node planned node-right"
+                id="social-28"
+                style="--row: 9"
+              >
+                <div class="node-meta">
+                  <span class="node-term">Summer 2028</span>
+                  <span class="node-status">PLANNED</span>
+                </div>
+                <h3>Social &amp; Historical Studies</h3>
+                <span class="node-code">CASE requirement</span>
+              </article>
+            </div>
+          </section>
+        </details>
       </div>
       <section class="section gpa-section">
         <div class="section-heading">
           <span class="section-number">GPA</span>
-          <h2>Grade snapshot</h2>
+          <h2>Estimated GPA</h2>
         </div>
         <div class="section-content">
           <div class="gpa-layout">
             <div class="gpa-feature">
               <span class="project-kicker">UNOFFICIAL ESTIMATE</span
               ><strong>3.64</strong
-              ><span>4.00 scale · 22.5 graded credits</span>
-            </div>
-            <div class="gpa-breakdown">
-              <h3>Completed-course breakdown</h3>
-              <div class="grade-row">
-                <span>A / A+</span><strong>12.5 credits</strong
-                ><span>4.00 points</span>
-              </div>
-              <div class="grade-row">
-                <span>B+</span><strong>6 credits</strong
-                ><span>3.30 points</span>
-              </div>
-              <div class="grade-row">
-                <span>B</span><strong>4 credits</strong><span>3.00 points</span>
-              </div>
+              ><span>4.00 scale</span>
             </div>
           </div>
         </div>
       </section>
       <section class="contact">
-        <span class="section-number">COURSE PLAN NOTE</span>
-        <h2>Plan the path.<br />Keep adjusting.</h2>
-        <p class="plan-contact-note">
-          Confirm prerequisites, offerings, and degree progress with your IU advisor.
-        </p>
+        <h2>Education</h2>
         <a class="contact-link" href="about.html"
           >View education background <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
         >

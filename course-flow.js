@@ -7,6 +7,7 @@ for (const board of document.querySelectorAll(".flow-board")) {
 
   function drawConnections() {
     const { left, top, width, height } = board.getBoundingClientRect();
+    if (!width || !height) return;
     const scale = window.devicePixelRatio;
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);

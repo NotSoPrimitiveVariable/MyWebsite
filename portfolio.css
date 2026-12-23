@@ -1,0 +1,117 @@
+:root {
+  --portfolio-pink-text: #a4275c;
+}
+:root[data-theme="dark"] {
+  --portfolio-pink-text: #ff91ba;
+}
+.hero::after {
+  content: none;
+}
+
+.topbar a:not([href="MHT%20Tracker%20Visualizer.html"]),
+.topbar nav a[aria-current="page"] {
+  color: var(--text);
+}
+.topbar nav a:not([href="MHT%20Tracker%20Visualizer.html"]):hover,
+.topbar nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-underline-offset: 0.32em;
+}
+.button-primary:not([href="MHT%20Tracker%20Visualizer.html"]) {
+  color: #080b16;
+}
+:focus-visible:not([href="MHT%20Tracker%20Visualizer.html"]) {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.topbar a:focus-visible:not([href="MHT%20Tracker%20Visualizer.html"]) {
+  outline-offset: -1px;
+}
+@media (max-width: 760px) {
+  .topbar nav a:not([href="MHT%20Tracker%20Visualizer.html"]) {
+    padding: 9px 3px;
+    font-size: 12px;
+  }
+}
+.contact :focus-visible {
+  outline-color: #f2f4ff;
+}
+.project-kicker:not(.home-card[href="MHT%20Tracker%20Visualizer.html"] *, .gpa-feature *),
+.home-card:not([href="MHT%20Tracker%20Visualizer.html"]) .card-arrow,
+.status-label,
+footer > a {
+  color: var(--portfolio-pink-text);
+}
+.gpa-feature .project-kicker {
+  color: #ff91ba;
+}
+.flow-board:focus-visible {
+  outline: 2px solid #f2f4ff;
+  outline-offset: -4px;
+}
+.footer-contact a,
+.accomplishments a,
+.course-highlights a,
+.course-hero .eyebrow a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.accomplishments {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.accomplishments > div,
+.engineering-projects > article {
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+}
+.accomplishments dt {
+  font-weight: 700;
+}
+.accomplishments dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+.accomplishments a {
+  color: var(--text);
+}
+.engineering-projects {
+  display: grid;
+  gap: 20px;
+}
+.engineering-projects h3,
+.engineering-projects p {
+  margin: 0 0 4px;
+}
+.course-highlights {
+  padding-left: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+.general-education {
+  min-width: 0;
+}
+.general-education summary {
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 9px 14px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+.course-credits {
+  display: block;
+  margin-top: 8px;
+  color: #c4cce6;
+  font: 10px/1.3 "DM Mono", monospace;
+}
+.gpa-layout {
+  grid-template-columns: minmax(0, 16rem);
+}
+.gpa-feature > span:last-child {
+  color: #c5cce0;
+}

@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Adrian Ross — software engineering, computer vision, sensor fusion, robotics, and applied mathematics."
-    />
-    <meta property="og:title" content="Adrian Ross — Engineering Portfolio" />
-    <meta
-      property="og:description"
-      content="Computer vision, sensor fusion, robotics, and applied mathematics."
-    />
+    <title>Adrian Ross | Software Engineering Portfolio</title>
+    <meta name="description" content="Adrian Ross builds software across sensor fusion, applied mathematics, and robotics. Explore engineering experience, research proposal development, and his résumé." />
     <meta name="theme-color" content="#080b16" />
-    <title>Adrian Ross — Engineering Portfolio</title>
+    <link rel="canonical" href="https://notsoprimitivevariable.github.io/MyWebsite/" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adrian Ross" />
+    <meta property="og:title" content="Adrian Ross | Software Engineering Portfolio" />
+    <meta property="og:description" content="Adrian Ross builds software across sensor fusion, applied mathematics, and robotics. Explore engineering experience, research proposal development, and his résumé." />
+    <meta property="og:url" content="https://notsoprimitivevariable.github.io/MyWebsite/" />
+    <meta property="og:image" content="https://notsoprimitivevariable.github.io/MyWebsite/Photo%20Album/ProffesionalSeniorPhoto.jpg" />
+    <meta property="og:image:alt" content="Portrait of Adrian Ross" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -25,10 +27,8 @@
       >
       <nav aria-label="Main navigation">
         <a href="experience.html">Work</a
-        ><a href="ice-robotics.html">ICE Robotics</a
         ><a href="MHT%20Tracker%20Visualizer.html">Tracker demo</a
-        ><a href="about.html">About</a><a href="course-plan.html">Course plan</a
-        ><a href="resume.html">Résumé</a>
+        ><a href="about.html">About</a><a href="resume.html">Résumé</a>
       </nav>
       <button
         class="theme-toggle"
@@ -48,17 +48,16 @@
           </p>
           <h1>Adrian Ross<span class="accent">.</span></h1>
           <p class="hero-role">
-            Software Engineering <span>·</span> Computer Vision
-            <span>·</span> Sensor Fusion
+            Software engineering <span>·</span> Sensor fusion <span>·</span> Applied mathematics
           </p>
           <p class="hero-copy">
-            I build software that turns complex sensor data into useful
-            decisions. My work spans computer vision, radar tracking, robotics,
-            and applied mathematics.
+            I build software that turns complex sensor data into useful decisions.
+            I develop software at Scientia, started an industry–university
+            research proposal, and led software and controls in competition robotics.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="experience.html"
-              >Explore my work <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
+              >Professional experience <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
             ><a class="button button-outline" href="resume.html"
               >Résumé <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
             ><a
@@ -75,10 +74,6 @@
               >LinkedIn <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
             >
           </div>
-          <div class="hero-meta">
-            <span>CS + APPLIED MATHEMATICS @ IU BLOOMINGTON</span
-            ><span>EXPECTED 2029</span>
-          </div>
         </div>
       </section>
       <section class="section">
@@ -88,11 +83,11 @@
         </div>
         <div class="section-content home-cards">
           <a class="home-card" href="experience.html#scientia"
-            ><span class="project-kicker">COMPUTER VISION · SENSOR FUSION</span>
+            ><span class="project-kicker">SOFTWARE ENGINEERING</span>
             <h3>Engineering at Scientia</h3>
             <p>
-              Tracking and geolocation software for a multi-sensor R&amp;D
-              system.
+              Implemented, tested, and integrated software changes in an
+              existing codebase.
             </p>
             <span class="card-arrow">Explore work <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></span></a
           >
@@ -116,43 +111,45 @@
           >
           <a class="home-card" href="experience.html#nemesis"
             ><span class="project-kicker">RESEARCH PROPOSAL</span>
-            <h3>Distributed sensing</h3>
+            <h3>NEMESIS</h3>
             <p>
-              A proposal concept combining event-based vision, edge processing,
-              and sensor fusion.
+              I identified a funding opportunity and brought industry and
+              university collaborators together to develop a proposal.
             </p>
-            <span class="card-arrow">See context <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></span></a
+            <span class="card-arrow">Read about the proposal <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></span></a
           >
         </div>
       </section>
-      <section class="section home-next">
+      <section class="section" aria-labelledby="accomplishments-title">
         <div class="section-heading">
-          <span class="section-number">02</span>
-          <h2>How I work</h2>
+          <h2 id="accomplishments-title">Selected accomplishments</h2>
         </div>
         <div class="section-content">
-          <p class="lead">
-            I like problems that start messy and end with working software.
-          </p>
-          <p>
-            I bring mathematical reasoning and hands-on implementation together,
-            from understanding a system to building and testing what makes it
-            useful.
-          </p>
-          <div class="home-links">
-            <a class="button button-outline" href="about.html"
-              >About &amp; education <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
-            ><a class="button button-outline" href="experience.html"
-              >Experience &amp; projects <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
-            >
-          </div>
+          <dl class="accomplishments">
+            <div>
+              <dt>$300,000 proposal opportunity</dt>
+              <dd><a href="experience.html#nemesis">Initiated and coordinated NEMESIS</a>.
+                The proposal is in development and funding has not been awarded.</dd>
+            </div>
+            <div>
+              <dt>FIRST Championship division winning alliance</dt>
+              <dd>I led software and controls in competition robotics.
+                I.C.E. Robotics was the first team selected to the Edison Division
+                winning alliance in 2026.
+                <a href="https://ftc-events.firstinspires.org/2025/FTCCMP1EDIS/awards">FIRST award results</a></dd>
+            </div>
+            <div>
+              <dt>Two bachelor's degrees, expected 2029</dt>
+              <dd><a href="about.html#education">Computer Science and Mathematics (BS II)</a>
+                at Indiana University Bloomington.</dd>
+            </div>
+          </dl>
         </div>
       </section>
       <section class="contact" id="contact">
-        <span class="section-number">03 / CONTACT</span>
-        <h2>Let’s work on<br />hard problems.</h2>
-        <a class="contact-link" href="mailto:Adrian.Michael.Ross08@gmail.com"
-          >Adrian.Michael.Ross08@gmail.com <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
+        <h2>Contact</h2>
+        <a class="contact-link" href="mailto:adrian.michael.ross08@gmail.com"
+          >adrian.michael.ross08@gmail.com <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
         >
         <div class="contact-links">
           <a
@@ -165,7 +162,7 @@
             target="_blank"
             rel="noreferrer"
             >GitHub <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
-          ><span>Bloomington, Indiana, USA</span>
+          >
         </div>
       </section>
     </main>

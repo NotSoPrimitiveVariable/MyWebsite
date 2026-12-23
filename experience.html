@@ -3,12 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Engineering experience and selected projects by Adrian Ross."
-    />
-    <title>Experience &amp; Projects — Adrian Ross</title>
+    <title>Engineering Experience | Adrian Ross</title>
+    <meta name="description" content="Adrian Ross’s software engineering work at Scientia, development of the NEMESIS research proposal, and competition robotics experience." />
+    <meta name="theme-color" content="#080b16" />
+    <link rel="canonical" href="https://notsoprimitivevariable.github.io/MyWebsite/experience.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adrian Ross" />
+    <meta property="og:title" content="Engineering Experience | Adrian Ross" />
+    <meta property="og:description" content="Adrian Ross’s software engineering work at Scientia, development of the NEMESIS research proposal, and competition robotics experience." />
+    <meta property="og:url" content="https://notsoprimitivevariable.github.io/MyWebsite/experience.html" />
+    <meta property="og:image" content="https://notsoprimitivevariable.github.io/MyWebsite/Photo%20Album/ProffesionalSeniorPhoto.jpg" />
+    <meta property="og:image:alt" content="Portrait of Adrian Ross" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -17,10 +25,8 @@
       <a class="wordmark" href="index.html">AR<span>.</span></a>
       <nav aria-label="Main navigation">
         <a href="experience.html" aria-current="page">Work</a
-        ><a href="ice-robotics.html">ICE Robotics</a
         ><a href="MHT%20Tracker%20Visualizer.html">Tracker demo</a
-        ><a href="about.html">About</a><a href="course-plan.html">Course plan</a
-        ><a href="resume.html">Résumé</a>
+        ><a href="about.html">About</a><a href="resume.html">Résumé</a>
       </nav>
       <button
         class="theme-toggle"
@@ -37,9 +43,14 @@
         <p class="eyebrow">ENGINEERING · ROBOTICS · RESEARCH</p>
         <h1>Selected<br />experience<span class="accent">.</span></h1>
         <p class="hero-copy">
-          A closer look at the systems I have helped build, from multi-sensor
-          tracking to competition robotics.
+          Software engineering at Scientia, an industry–university proposal I
+          initiated, and software and controls work in competition robotics.
         </p>
+        <div class="hero-actions">
+          <a class="button button-outline" href="#scientia">Scientia</a>
+          <a class="button button-outline" href="#nemesis">NEMESIS</a>
+          <a class="button button-outline" href="#robotics">Robotics</a>
+        </div>
       </section>
       <section class="section" id="scientia">
         <div class="section-heading">
@@ -49,32 +60,37 @@
         <div class="section-content">
           <div class="work-top">
             <span class="project-kicker"
-              >COMPUTER VISION &amp; SENSOR FUSION ENGINEERING INTERN</span
+              >ENGINEERING INTERN</span
             ><span class="location">APR 2026 — PRESENT · BLOOMINGTON</span>
           </div>
-          <h3>Tracking and geolocation for a multi-sensor R&amp;D system</h3>
+          <h3>Software development and integration</h3>
           <p>
-            Built and integrated tracking and geolocation software for a
-            multi-sensor R&amp;D system. Implemented radar track association
-            using Kalman filtering, Mahalanobis distance, and optimal
-            assignment, along with camera-based geolocation from computer-vision
-            detections.
+            I implemented and tested software changes in an existing production
+            codebase. I worked with engineers to integrate and deliver the
+            changes, checking their behavior alongside existing components.
           </p>
+        </div>
+      </section>
+      <section class="section" id="nemesis">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <h2>NEMESIS</h2>
+        </div>
+        <div class="section-content">
+          <p class="status-label">PROPOSAL IN DEVELOPMENT</p>
+          <h3>Industry–university research proposal</h3>
           <p>
-            Integrated, tested, and delivered functionality within an existing
-            production software codebase, working with outputs from an existing
-            computer-vision model.
+            I identified a $300,000 funding opportunity, developed the initial
+            project concept, and established a collaboration with industry
+            engineers and university researchers. I coordinated their work on
+            the research plan and technical proposal.
           </p>
-          <div class="skills compact">
-            <span>Radar tracking</span><span>Kalman filtering</span
-            ><span>Mahalanobis distance</span><span>Hungarian algorithm</span
-            ><span>Sensor fusion</span><span>Geolocation</span>
-          </div>
+          <p>Funding has not been awarded.</p>
         </div>
       </section>
       <section class="section" id="robotics">
         <div class="section-heading">
-          <span class="section-number">02</span>
+          <span class="section-number">03</span>
           <h2>FTC / FRC robotics</h2>
         </div>
         <div class="section-content">
@@ -89,11 +105,6 @@
             computer-vision pipelines, and autonomous behaviors including
             shoot-on-the-fly aiming, intake recovery, and autonomous replay.
           </p>
-          <p>
-            Lead programmer for two state-championship-winning teams · Fourth
-            place at Worlds · Three international competition wins · Eight
-            programming awards.
-          </p>
           <div class="skills compact">
             <span>Java</span><span>OpenCV</span><span>Closed-loop control</span
             ><span>State machines</span><span>Autonomous systems</span>
@@ -101,7 +112,7 @@
           <a class="text-link" href="ice-robotics.html"
             >Explore I.C.E. Robotics FTC 11329 <span class="ui-arrow arrow-up-right" aria-hidden="true"></span></a
           >
-          <figure class="portfolio-image">
+          <figure class="portfolio-image" id="robot-vision">
             <img
               src="Photo%20Album/CameraVisionRobotDemo.png"
               alt="Computer vision detections and tracking overlays on a robotics field"
@@ -111,29 +122,6 @@
               Computer vision detections in a robotics demonstration.
             </figcaption>
           </figure>
-        </div>
-      </section>
-      <section class="section" id="nemesis">
-        <div class="section-heading">
-          <span class="section-number">03</span>
-          <h2>Research proposal</h2>
-        </div>
-        <div class="section-content">
-          <span class="status-label"
-            >PROPOSAL IN DEVELOPMENT · NOT AN AWARDED PROJECT</span
-          >
-          <h3>Distributed neuromorphic sensing</h3>
-          <p>
-            Developing a research proposal for distributed sensing that combines
-            event-based vision, edge processing, and multi-sensor fusion. I
-            identified the opportunity, shaped the system concept, and
-            coordinated proposal work with industry and university
-            collaborators.
-          </p>
-          <div class="skills compact">
-            <span>Event-based vision</span><span>Edge computing</span
-            ><span>Distributed sensing</span><span>Research collaboration</span>
-          </div>
         </div>
       </section>
       <section class="section">
